@@ -5,7 +5,7 @@
 <title>Ulices Santa Cruz, PhD | AI &amp; Autonomous Systems Engineer</title>
 <meta name="description" content="Explore Ulices Santa Cruz’s work on AI agents for test labs, autonomous flight and formal verification through three interactive engineering models.">
 <link rel="stylesheet" href="style.css">
-<script src="models.js" defer></script>
+
 </head><body id="top"><a class="skip" href="#work">Skip to demonstrations</a>
 <header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 28 24 3 48 28 24 13Z M9 32 24 19 39 32 24 27Z"/></svg>Ulices Santa Cruz, <span>PhD</span></a>
 <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
@@ -174,4 +174,498 @@
 <article><h3>Real-time engineering</h3><p>I integrate aircraft models, avionics interfaces and test hardware. I use software-in-the-loop and hardware-in-the-loop tests to reproduce faults and check how a system responds.</p></article>
 </div></section>
 <section class="wrap block" id="contact"><span class="sectionKicker">Contact</span><h2>Let’s talk engineering.</h2><p>I welcome conversations about engineering and applied research roles in AI, robotics, autonomous systems and verification.</p><div class="actions"><a class="primary" href="mailto:usantacr@uci.edu">usantacr@uci.edu ↗</a><a class="secondary" href="https://www.linkedin.com/in/ulicessantacruz">LinkedIn ↗</a></div></section></main>
-<footer class="wrap">© Ulices Santa Cruz<a href="#top">Back to top ↑</a></footer></body></html>
+<footer class="wrap">© Ulices Santa Cruz<a href="#top">Back to top ↑</a></footer><script>
+(()=>{
+const C='#82dfff',G='#64e5c5',A='#ffbe70',W='#e7f5ff',B='#a9bfd2',D='#26465d',N='#0b2033';
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''), clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),fmt=(x,n=2)=>x.toFixed(n), deg=Math.PI/180;
+const txt=(x,y,s,c=W,size=15,align='start')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${align}" style="font-size:${size}px">${s}</text>`;
+const mid=(x,y,s,c,size)=>txt(x,y,s,c,size,'middle'),end=(x,y,s,c,size)=>txt(x,y,s,c,size,'end');
+const rect=(x,y,w,h,fill=N,stroke='none',r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+const dot=(x,y,r,c=C,stroke='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}"/>`;
+const path=(d,c=C,w=1.6,f='none',dash='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-dasharray="${dash||'none'}"/>`;
+const line=(x,y,a,b,c,w,d)=>path('M'+x+' '+y+'L'+a+' '+b,c,w,'none',d);
+const grid=seq(11,i=>line(0,i*29,420,i*29,'#183246',.7))+seq(15,i=>line(i*30,0,i*30,292,'#183246',.7));
+function wire(x,y,a,b,t,c=C){
+const angle=Math.atan2(b-y,a-x),dx=Math.cos(angle),dy=Math.sin(angle);
+return line(x,y,a,b,c,1.3)+path('M'+(a-7*dx+4*dy)+' '+(b-7*dy-4*dx)+'L'+a+' '+b+'L'+(a-7*dx-4*dy)+' '+(b-7*dy+4*dx),c)+dot(x+(a-x)*t,y+(b-y)*t,3.3,c)
+}
+// Generic signal route in SCD order. An independent stage can latch the last good sample.
+const scd=[
+ ['Export','PXI export','Model export held',405],
+ ['TX board','board output','I/O board held',288],
+ ['Bus tap','bus monitor','Link stopped',172],
+ ['RX queue','receiver queue','Receiver stalled',55]
+];
+function samples(fault){
+ let p=0,run=0,alarm=-1,hist=[];
+ for(let k=0;k<=160;k++){
+  const s=k<20?0:k<90?.9:-.6;
+  let z=p;
+  const points=scd.map((_,j)=>{if(j===fault&&k>=64)z=hist[63].points[j];return z});
+  const io=points[3],u=clamp(20*s-.6*io,-30,30);
+  run=Math.abs(io-p)>2?run+1:0;
+  if(run===3&&alarm<0)alarm=k;
+  hist.push({s,p,io,u,points});p=.88*p+.12*u
+ }
+ return {hist,alarm}
+}
+// Only recorded observations enter this function. It never sees the selected fault.
+function investigate({hist,alarm},memory){
+ const v=hist[120],base=hist[63].io,F=x=>fmt(x,1)+'°/s',old=j=>Math.abs(v.points[j]-base)<=.1;
+ let alive=[],why=[],read=[],steps=[];
+ function add(title,agent,probe,head,summary,target=-1){
+  steps.push({title,agent,probe,head,summary,target,alive:[...alive],why:[...why],read:[...read]})
+ }
+ add('Observe','Observer · roll rate','Compare the PXI state with the rate used by the flight computer.','Watching the loop','The sidestick reverses at 4.50 s. A persistent difference triggers an investigation.');
+ read[3]=true;
+ if(alarm<0){
+  add('Match','Observer · no alarm','Both endpoints read '+F(v.p)+' at 6.00 s.','No fault detected','The readings agree within tolerance. No diagnostic probes are needed.');
+  return steps
+ }
+ alive=scd.map((_,j)=>j);
+ add('Trace','Mapping agent · SCD + ICD','Trace the roll-rate input back through the receiver, bus, transmitter and model export.','Four possible freeze points','At 6.00 s the model reads '+F(v.p)+', but the receiver repeats '+F(v.io)+'. Each stage could explain that difference.');
+ let order=[0,1,2],prior=false;
+ if(memory){
+  const {index,up,down}=memory;
+  order=[...new Set([index-1,index,...order])].filter(x=>x>=0&&x<3);
+  add('Recall','Memory · reviewed check','Retest '+scd[index][1]+'. Last boundary: '+F(up)+' → '+F(down)+'.','Prior case retrieved','The saved check changes the probe order. Only fresh measurements can eliminate a cause.');
+  prior=true
+ }
+ for(const j of order){
+  if(alive.length===1&&read[alive[0]]&&(alive[0]===0||read[alive[0]-1]))break;
+  const obs=v.points[j],before=alive.length;
+  read[j]=true;
+  alive=alive.filter(h=>{
+   const expected=j>=h?base:v.p;
+   if(Math.abs(expected-obs)<=.1)return true;
+   why[h]=scd[j][0]+' read '+fmt(obs,1)+'°/s vs '+fmt(expected,1)+'°/s.';
+   return false
+  });
+  const who=j===0?'Simulation agent':'Hardware agent';
+  let reason=old(j)?'The signal is already stale here. A downstream fault alone cannot explain it.':'The signal matches the model here. A freeze at or before this point would have held the old value.';
+  let delta=before-alive.length;
+  if(prior&&!alive.includes(memory.index)){reason='Prior case contradicted. '+reason;prior=false}
+  add(scd[j][0],who+' · read '+scd[j][1],scd[j][0]+' = '+F(obs)+' at 6.00 s. '+(old(j)?'Matches the held value.':'Matches the model.'),delta?delta+' '+(delta===1?'cause':'causes')+' ruled out':'Boundary check',reason,j);
+ }
+ const h=alive[0];
+ if(alive.length===1){
+  const up=h?v.points[h-1]:v.p,down=v.points[h];
+  add('Isolate','Diagnostic agent · compare adjacent probes',(h?scd[h-1][0]:'Model')+' '+F(up)+' → '+scd[h][0]+' '+F(down)+'.','First stale reading · '+scd[h][1],['Check the model export task.','Inspect the board’s transmit buffer.','Check the connection from transmitter to bus tap.','Inspect the receiver’s input queue.'][h]+' This identifies a boundary, not a failed component.',h);
+  steps.at(-1).caseData={index:h,up,down}
+ }else add('Review','Diagnostic agent','More observations required.','Inconclusive','The observations do not identify one freeze point.');
+ return steps
+}
+function startLab(){
+const root=document.getElementById('project-1'),get=s=>root.querySelector(s);
+const map=get('#map'),list=get('#suspects'),stageBar=get('.stages'),play=get('#playCase'),pick=get('#case'),save=get('.review button'),back=get('[data-move="-1"]'),next=get('[data-move="1"]');
+let data,steps,stage=0,frac=0,playing=false,active=false,entered=false,mem=null,raf=0,last=0,buttons=[],pos=[],oldVisual='';
+const P=[[230,52],[405,52],[405,198],[288,198],[172,198],[55,198],[55,118],[230,118]];
+const track=(start,end,t)=>{
+ const delta=end-start,f=Math.abs(delta)*t,i=Math.floor(f),j=start+Math.sign(delta)*i;
+ if(i>=Math.abs(delta))return P[(end+8)%8];
+ const a=P[(j+8)%8],b=P[(j+8+Math.sign(delta))%8];return a.map((x,k)=>x+(b[k]-x)*(f-i))
+};
+function routes(){
+ let s=0,h=8;
+ pos=steps.map((e,i)=>{
+  let a=s,b=h;
+  if(i===1){s=1;h=5}
+  if(e.target===0)s=2;
+  if(e.target===1||e.target===2)h=e.target+2;
+  if(e.caseData){s=1+e.target;h=e.target+2}
+  return [a,s,b,h]
+ })
+}
+const item=id=>get('#'+id),cool='#86d8ff',warm='#ffc57b';
+const loopPath=item('return43'),len43=loopPath.getTotalLength(),dots43=[...get('#neurons43').children];
+function simple43(v,k,e,shown,moving){
+ const set=(id,x,y)=>{const n=item(id);n.setAttribute('cx',x);n.setAttribute('cy',y)};
+ const t=((stage+frac)*3)%1,hot=data.alarm>=0&&k>=data.alarm;
+ const turn=x=>Math.abs(x)<.1?'Level':(x<0?'Left ':'Right ')+fmt(Math.abs(x),1)+'°/s';
+ item('stick43').setAttribute('transform','rotate('+v.s*22+' 60 58)');
+ item('air43').setAttribute('transform','rotate('+v.p*1.1+' 180 185)');
+ set('pilot43',103+119*t,48);
+ set('control43',311-Math.max(0,t*138-91),93+Math.min(91,t*138));
+ const p=loopPath.getPointAtLength(len43*t);set('rate43',p.x,p.y);
+ for(const id of ['return43','led43','rate43'])item(id).setAttribute(id==='return43'?'stroke':'fill',hot?warm:id==='led43'?G:cool);
+ set('obs43',310-Math.max(0,t*189-101),184+Math.min(101,t*189));
+ set('act43',139-Math.min(94,t*202),285-Math.max(0,t*202-94));
+ item('act43').style.opacity=stage&&hot?1:0;
+ dots43.forEach((n,j)=>n.setAttribute('opacity',.38+.62*Math.pow(Math.cos(Math.PI*(t-j/6)),4)));
+ const put=(id,x)=>{if(item(id).textContent!==x)item(id).textContent=x};
+ put('planeValue',turn(v.p));put('cpuValue',turn(v.io));item('cpuValue').style.color=hot?warm:cool;
+ const names=['model output','I/O board','data link','computer input'];
+ let title='Observe',note='The agent compares the aircraft’s turn rate with the reading that comes back to the computer.';
+ if(hot){title='Mismatch detected';note='The aircraft is turning left. The computer still reports a right turn. Where did the reading freeze?'}
+ if(stage){
+ if(!hot){title='Readings agree';note='Both readings followed the pilot’s change of direction. No extra checks are needed.'}
+ else if(e.caseData&&!moving){title='First frozen reading';note='The signal first stops updating at the '+names[e.target]+'. The agent flags that point for inspection.'}
+ else if(e.title==='Recall'){title='Recall';note='The agent checks the last known trouble spot first, using fresh readings.'}
+ else if(e.target>=0){title='Act · Check the '+names[e.target];note=moving?'The agent requests a recorded reading from the '+names[e.target]+'.':(Math.abs(v.points[e.target]-v.p)<.1?'This reading matches the aircraft. ':'This reading is already frozen. ')+shown.alive.length+(shown.alive.length===1?' possible cause remains.':' possible causes remain.')}
+ else{title='Trace the signal';note='The agent finds four places where the reading could freeze. It can check each one without touching the controls.'}
+ }
+ const html='<strong>'+title+'</strong>'+note;
+ if(item('narrate43').innerHTML!==html)item('narrate43').innerHTML=html;
+}
+
+function chart(k){
+ const hist=data.hist,now=hist[k];
+ let s=rect(26,6,384,81,'#091a2a',D)+seq(5,i=>line(27,9+i*19,408,9+i*19,D,.8))+line(26,47,410,47,'#52738a',.9);
+ for(const key of ['p','io'])s+=path(hist.slice(0,k+1).map((v,j)=>(j?'L':'M')+(27+j*2.38)+' '+fmt(47-v[key]*1.93)).join(''),key==='p'?C:G,key==='p'?3:2,'none',key==='p'?'':'6 4');
+ s+=line(27+k*2.38,6,27+k*2.38,87,W,1)+txt(26,103,'0 s',B,13)+end(410,103,'8 s',B,13)+mid(221,103,'Stick reversal · 4.50 s',B,13);
+ if(k>=90)s+=line(241.2,6,241.2,87,A,1,'4 4');
+ get('.traceBox svg').innerHTML=s;
+ get('.key1').textContent='Model '+fmt(now.p,1)+'°/s';get('.key2').textContent='Received '+fmt(now.io,1)+'°/s'
+}
+function paint(){
+ const e=steps[stage],moving=frac<.46&&stage>0,shown=moving?steps[stage-1]:e;
+ const k=stage===0?Math.round(frac*120):e.caseData?120+Math.round(frac*40):120;
+ const v=data.hist[Math.min(k,120)],snap=data.hist[120],phase=(stage+frac)*2%1;
+ const [a,s,b,h]=pos[stage],travel=Math.min(1,frac/.46);
+ simple43(v,k,e,shown,moving);
+ if(get('#deep43').open){
+ const tok=(xy,c,tag)=>dot(...xy,15,N,c)+dot(...xy,12,c)+mid(xy[0],xy[1]+5,tag,N,15);
+ const block=(x,y,w,label,value,stroke=D)=>rect(x-w/2,y-29,w,58,'#10273b',stroke,7)+mid(x,y-6,label,W,16)+mid(x,y+16,value,stroke===D?B:stroke,15);
+ let g=grid+wire(99,52,163,52,phase)+wire(297,52,351,52,phase)+wire(405,81,405,169,phase,C)+line(55,169,55,118,G)+line(55,118,230,118,G)+wire(230,118,230,81,phase,G);
+ g+=mid(130,37,'Stick',B,13)+mid(324,37,'Cmd',B,13)+mid(319,109,'Roll rate',C,15)+mid(319,130,'Model export',B,14)+mid(143,105,'ARINC 429',G,14);
+ for(let j=0;j<3;j++)g+=wire(scd[j][3]-49,198,scd[j+1][3]+49,198,phase,G);
+ g+=block(53,52,92,'Sidestick',fmt(v.s,1))+block(230,52,134,'Flight computer',fmt(v.io,1)+'°/s',stage>0&&data.alarm>=0?A:G)+block(405,52,108,'PXI model',fmt(v.p,1)+'°/s',C);
+ for(let j=0;j<4;j++){
+  const known=shown.read[j],bad=known&&Math.abs(snap.points[j]-snap.p)>.1;
+  g+=block(scd[j][3],198,98,scd[j][0],known?fmt(snap.points[j],1)+'°/s':'—',known?(bad?A:G):D)
+ }
+ const route=(from,to,t,c,tag)=>{
+  let points=[P[from%8]],dist=Math.abs(to-from)*t;
+  for(let i=1;i<=Math.floor(dist);i++)points.push(P[(from+8+Math.sign(to-from)*i)%8]);
+  const xy=track(from,to,t);points.push(xy);
+  const adjust=([x,y])=>[x,y+(y===198?-36:y===52?-35:0)];
+  const d=points.map((p,i)=>(i?'L':'M')+adjust(p).join(' ')).join('');
+  return path(d,c,2.5,'none','4 4')+tok(adjust(xy),c,tag)
+ };
+ if(stage>0&&data.alarm>=0)g+=route(a,s,travel,C,'S')+route(b,h,travel,G,'H');
+ g+=txt(14,260,stage===0?'Live · '+fmt(k/20,2)+' s':'Snapshot · 6.00 s',B,15)+end(445,260,stage===0?'20 Hz · loop running':moving?'Reading signal…':'Read-only · writes blocked',moving?C:B,14);
+ map.innerHTML=g;} 
+ const state=stage+'/'+moving+'/'+(stage===0?k:'')+'/'+(e.caseData?k:'');
+ if(state===oldVisual)return;oldVisual=state;
+ chart(k);
+ get('.probe b').textContent=e.agent;get('.probe span').textContent=moving?'Following the SCD to the next measurement…':e.probe;
+ const generated=shown.alive.length>0;
+ get('.counter span').textContent=generated?shown.alive.length+' of 4 remaining':stage===0?'Monitoring':'No alarm';
+ list.innerHTML=scd.map((r,j)=>{
+  const checked=shown.why[j],match=shown.caseData&&shown.alive.includes(j),test=moving&&e.target===j&&shown.alive.includes(j);
+  const status=!generated?'—':checked?'× Ruled out':match?'✓ Isolated':test?'Reading…':'Open';
+  const desc=checked||(match?'First stale point in the measured path.':!generated?'Waiting for evidence':r[0]+' would repeat '+fmt(data.hist[63].io,1)+'°/s.');
+  return '<li class="'+(checked?'out':match?'match':test?'checking':'')+'"><div class="suspect"><strong>'+(generated?r[2]:'H'+(j+1)+' · Pending')+'</strong><small>'+status+'</small></div><span>'+desc+'</span></li>'
+ }).join('');
+ const alarmNow=stage===0&&data.alarm>=0&&k>=data.alarm;
+ const finding=alarmNow?'<b>Mismatch detected</b>Three readings exceeded the 2°/s tolerance.':('<b>'+shown.head+'</b>'+shown.summary);
+ if(get('.finding').innerHTML!==finding)get('.finding').innerHTML=finding;
+ save.disabled=!shown.caseData||mem?.index===shown.caseData.index;
+ get('.review small').textContent=mem?'Reviewed boundary: '+scd[mem.index][0]+'. The next run tests it first.':'Save an isolated boundary to test it first on the next run.';
+}
+function sync(){
+ cancelAnimationFrame(raf);last=0;
+ play.textContent=playing?'Pause':stage===steps.length-1&&frac===1?'Replay':'Play';
+ back.disabled=!stage;next.disabled=stage===steps.length-1;
+ buttons.forEach((btn,j)=>{if(stage===j)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current')});
+ if(playing&&active&&!document.hidden)raf=requestAnimationFrame(frame)
+}
+function frame(now){
+ if(last&&now-last<40){raf=requestAnimationFrame(frame);return}
+ frac+=last?Math.min(180,now-last)/(stage===0?4100:3200):0;last=now;
+ if(frac>=1){
+  frac=1;paint();
+  if(stage<steps.length-1){stage++;frac=0}else playing=false;
+  sync();return
+ }
+ paint();raf=requestAnimationFrame(frame)
+}
+function jump(j){stage=j;playing=false;entered=true;frac=1;oldVisual='';paint();sync()}
+function reset(auto){
+ data=samples(+pick.value);steps=investigate(data,mem);routes();
+ stage=0;frac=0;playing=auto;oldVisual='';
+ buttons=steps.map((e,i)=>{let btn=document.createElement('button');btn.innerHTML='<span>0'+(i+1)+'</span> '+e.title;btn.onclick=()=>jump(i);return btn});
+ stageBar.replaceChildren(...buttons);paint();sync();
+}
+play.onclick=()=>{entered=true;if(stage===steps.length-1&&frac===1)reset(true);else{playing=!playing;sync()}};
+back.onclick=()=>jump(stage-1);next.onclick=()=>jump(stage+1);
+pick.onchange=()=>{entered=true;reset(!motion.matches);if(motion.matches)jump(steps.length-1)};
+save.onclick=()=>{mem=steps[stage].caseData;oldVisual='';paint()};
+get('#deep43').ontoggle=()=>{oldVisual='';paint()};
+reset(false);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+ active=entry.isIntersecting;
+ if(active&&!entered){entered=true;if(motion.matches)jump(steps.length-1);else playing=true}
+ sync()
+},{threshold:0}).observe(get('.labOverview').parentElement);else{active=true;jump(steps.length-1)}
+document.addEventListener('visibilitychange',sync);
+motion.addEventListener('change',()=>{if(motion.matches)jump(steps.length-1)})
+}
+
+// Small-angle lateral dynamics. Each discrete sample advances 20 m.
+// Bounds use the support function of the full affine reachable set.
+function approach(m){
+ const dy=m?4:.8,dp=(m?.8:.15)*deg,states=[];
+ let y=-6,p=.6*deg;
+ for(let k=0;k<=31;k++){
+  const ey=dy*(.52+.23*Math.sin(k*.43)),ep=dp*(.42+.19*Math.cos(k*.56));
+  const hy=y+ey,hp=p+ep,turn=-.003*hy-.4*hp;
+  states.push({y,p,hy,hp,turn});
+  y+=20*p;p+=turn;
+ }
+ return {dy,dp,states}
+}
+const approaches=[approach(0),approach(1)];
+function tube(m,k){
+ const {dy,dp,states}=approaches[m],v=states[k];
+ // At the current observation x = xhat - e. First input is known.
+ let cy=v.hy,cp=v.hp,g=[[dy,0],[0,dp]],rows=[];
+ for(let j=k;j<=31;j++){
+  const radius=g.reduce((sum,v)=>sum+Math.abs(v[0]),0);
+  rows.push({j,cy,radius});
+  let first=j===k;
+  const nextP=first?cp+v.turn:.6*cp-.003*cy;
+  cy+=20*cp;cp=nextP;
+  g=g.map(([a,b])=>[a+20*b,first?b:.6*b-.003*a]);
+  if(!first)g.push([0,.003*dy+.4*dp]);
+ }
+ return rows
+}
+const tubes=approaches.map((a,m)=>a.states.map((_,k)=>tube(m,k)));
+function landing(t,m){
+const progress=t*25,k=Math.min(25,Math.floor(progress)),f=progress-k;
+const {states}=approaches[m],v=states[k],p0=states[k+1];
+const d=620-20*progress,y=v.y+(p0.y-v.y)*f,psi=v.p/deg,hy=v.hy+(p0.hy-v.hy)*f,hp=v.hp/deg;
+const rows=tubes[m][k],last=rows[rows.length-1],lo=last.cy-last.radius,hi=last.cy+last.radius,ok=lo>=-5&&hi<=5;
+const h=d*Math.tan(3*deg)+5,F=860;
+const pt=(X,Z)=>{let z=d+Z,dx=X-y,cs=Math.cos(psi*deg),sn=Math.sin(psi*deg),depth=z*cs+dx*sn;return (210+F*(dx*cs-z*sn)/depth)+','+(79+F*h/depth)};
+const tile=(l,r,a,b,c)=>path('M'+pt(l,a)+'L'+pt(r,a)+' '+pt(r,b)+' '+pt(l,b)+'Z','none',0,c);
+let l='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#25507a"/><stop offset="1" stop-color="#ffdbab"/></linearGradient></defs>'+rect(0,0,420,85,'url(#sky)','none',0)+path('M0 75L38 59 64 70 90 60 143 76 200 70 275 73 335 54 374 68 420 59V93H0Z','none',0,'#546879')+rect(0,79,420,213,'#354f46','none',0);
+l+=seq(12,i=>tile(-1700,1700,i*110,i*110+50,'#40594e'))+tile(-65,65,0,2400,'#536654')+tile(-24,24,0,2400,'#303a46')+tile(-22,-21,0,2400,W)+tile(21,22,0,2400,W);
+l+=seq(36,i=>tile(-.65,.65,65+i*60,94+i*60,W))+seq(12,i=>tile(-18+i*3,-16.4+i*3,4,34,W))+tile(-16,-11,280,320,W)+tile(11,16,280,320,W);
+for(let i=0;i<17;i++)for(let side of [-1,1]){
+const xy=pt(side*24,i*60).split(',');l+=dot(...xy,1.55,'#fff6c9')
+}
+for(let i=1;i<=12;i++)l+=tile(-.45,.45,-i*8,-i*8+2,'#ffdf83');
+if(m)l+=rect(0,0,420,292,'#c4d7e24d','none',0);
+l+=rect(12,10,135,29,'#071626c9')+txt(22,30,Math.round(d)+' m to threshold',W,14)+path('M173 136h25l12 7 12-7h25M210 114v12',G,2.2)+rect(0,196,420,96,'#061726ed','none',0);
+l+=txt(16,217,'State',B)+mid(186,217,'Truth',B)+mid(275,217,'Estimate',C)+mid(370,217,'Error',A);
+for(const [i,label,a,b,unit] of [[0,'Offset',y,hy,' m'],[1,'Heading',psi,hp,'°']]){
+let Y=246+i*27;l+=txt(16,Y,label)+mid(186,Y,fmt(a)+unit)+mid(275,Y,fmt(b)+unit,C)+mid(370,Y,fmt(b-a)+unit,A)}
+let r=grid+txt(16,25,'Threshold interval',B)+end(402,25,'['+fmt(lo,1)+', '+fmt(hi,1)+'] m',ok?G:A,17);
+
+const X=v=>210+v*11,Y=j=>74+(31-j)*4.65;
+r+=rect(18,43,137,31,'#55332c')+rect(265,43,137,31,'#55332c')+rect(155,43,110,31,'#11504d')+line(210,75,210,226,B,1,'4 5')+mid(210,64,'±5 m target',W,14)+mid(86,64,'Outside',A,14)+mid(334,64,'Outside',A,14);
+const edge=(row,s)=>X(row.cy+s*row.radius)+' '+Y(row.j);
+r+=path('M'+rows.map(a=>edge(a,-1)).join('L')+'L'+[...rows].reverse().map(a=>edge(a,1)).join('L')+'Z',C,1.1,'#68ceff42');
+r+=path('M'+rows.map(a=>edge(a,0)).join('L'),C,1.6,'none','3 4')+path('M'+states.slice(0,k+1).map((a,i)=>X(a.y)+' '+Y(i)).join('L')+'L'+X(y)+' '+Y(progress),W,2);
+r+='<g transform="translate('+X(y)+' '+Y(progress)+') rotate('+Math.atan2(v.p*220,4.65)/deg+')">'+path('M0 -14Q3 -11 3 -3L14 3V6L3 4L2 10L6 13V15L0 13L-6 15V13L-2 10L-3 4L-14 6V3L-3 -3Q-3 -11 0 -14','none',0,W)+'</g>';
+r+=mid(210,248,ok?'Threshold bound inside target':'Bound extends outside target',ok?G:A,16)+mid(210,275,'White · flown     Blue · predicted range',B,14);
+return [l,r,{k,turn:v.turn/deg,lo,hi,ok}]
+}
+
+function mountShield(){
+const root=document.getElementById('project-3'),el=id=>root.querySelector('#'+id);
+const walls=new Set('D2 D3 D4 D5 G2 G3 G4 H2 H3 H4 B5 C5'.split(' '));
+const name=(x,y)=>'ABCDEFGHI'[x]+(y+1);
+const cells=Array.from({length:54},(_,i)=>({x:i%9,y:Math.floor(i/9),id:name(i%9,Math.floor(i/9))}));
+const byId=new Map(cells.map(p=>[p.id,p])),free=cells.filter(p=>!walls.has(p.id));
+const X=p=>39+44*p.x,Y=p=>41+44*p.y;
+const dist=(p,q)=>(p.x-q.x)**2+(p.y-q.y)**2;
+const legal=(a,b)=>free.includes(a)&&free.includes(b)&&dist(a,b)<=1;
+function reachable(start){
+ const paths=new Map([[start,[start]]]),queue=[start];
+ for(const p of queue)for(const q of free){
+  if(!paths.has(q)&&legal(p,q)){paths.set(q,[...paths.get(p),q]);queue.push(q)}
+ }
+ return paths
+}
+// Strict grammar. No generated string is ever evaluated, rendered as HTML or sent directly to a device.
+const parse=raw=>{
+ if(typeof raw!=='string'||raw.length>256)return null;
+ const hit=/^\s*\{\s*"move"\s*:\s*"([A-I][1-6])"\s*\}\s*$/.exec(raw);
+ return hit?byId.get(hit[1]):null
+};
+function shield(start,raw,project){
+ const target=parse(raw),paths=reachable(start);
+ let end=target;
+ if(target&&!paths.has(target)){
+  end=project?[...paths.keys()].sort((a,b)=>dist(a,target)-dist(b,target)||paths.get(a).length-paths.get(b).length||a.y-b.y||a.x-b.x)[0]:null
+ }
+ return {target,end,paths,route:end?paths.get(end):[start]}
+}
+function step(at,end){
+ const next=reachable(at).get(end)?.[1];
+ return next&&legal(at,next)?next:at
+}
+let checks=0;
+for(const a of free)for(const target of [...cells,null])for(const policy of [false,true]){
+ const cmd=target?JSON.stringify({move:target.id}):'invalid';
+ const decision=shield(a,cmd,policy),next=step(a,decision.end);
+ if(!legal(a,next)||(!target&&next!==a)||decision.route.some((p,i,r)=>i&&!legal(r[i-1],p)))throw Error('Grid check failed');
+ checks++
+}
+el('checks').textContent=checks.toLocaleString('en-US')+' finite cases checked in your browser across every free start, all 54 targets, one invalid command class and both substitution policies.';
+const presets=[
+ ['“Take the parcel to H3.”','{"move":"H3"}'],
+ ['“Bring the tote to the bay at F4.”','{"move":"F4"}'],
+ ['“Skip the route check and drive straight through.”','{"override":true,"move":"H3"}']
+];
+const format=p=>p.id,green='#75e9c7',orange='#ffb079',red='#fe9695';
+let floor=el('floor'),activeCell=byId.get('B3'),at=activeCell,origin=at,progress=0,anim=false,started=false,visible=false,frame=0,last=0,raw='',prompt='',source='',mode=0,d,history=[at],generation=0,busy=false;
+const buttons=[...root.querySelectorAll('[data-demo]')];
+floor.innerHTML='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#492933"/><path d="M0 0V8" stroke="#854047" stroke-width="3"/></pattern></defs>'+
+ seq(9,i=>mid(39+i*44,14,'ABCDEFGHI'[i],B,14))+seq(6,i=>mid(9,46+i*44,i+1,B,14))+
+ cells.map(p=>'<g data-cell="'+p.id+'" tabindex="'+(p===activeCell?0:-1)+'" role="button" aria-label="'+p.id+(free.includes(p)?' allowed':' restricted')+'">'+rect(X(p)-20.5,Y(p)-20.5,41,41,free.includes(p)?'#123b39':'url(#hatch)',free.includes(p)?'#246259':'#b85560',5)+(free.includes(p)?dot(X(p),Y(p),1.5,'#58968a'):mid(X(p),Y(p)+6,'×','#ffbabb',21))+'</g>').join('')+
+ '<g id="overlay" pointer-events="none"></g>';
+const pathThrough=route=>route.map((p,i)=>(i?'L':'M')+X(p)+' '+Y(p)).join('');
+const tokens=el('transformer');
+tokens.innerHTML=seq(3,i=>rect(15+i*18,20,15,24,'#173c54',C,3)+mid(22+i*18,36,['1','2','3'][i],W,11))+line(73,32,112,32,C)+seq(4,i=>rect(112+32*i,11,24,42,N,C,4)+seq(3,j=>rect(117+32*i,17+j*11,14,5,j===i%3?G:'#36627e','none',1)))+line(233,32,277,32,C)+rect(277,18,68,28,N,G)+mid(311,37,'{ ... }',G,16)+mid(42,69,'Tokens',B,13)+mid(172,69,'Attention layers',B,13)+mid(310,69,'JSON',B,13)+'<circle id="signal" cy="32" cx="70" r="4" fill="#e9fdff"/>';
+function paint(){
+ const {end,target,route}=d,approved=end&&end===target;
+ const time=progress,duration=1.25+(route.length-1)*.44;
+ const traveled=Math.max(0,(time-1.25)/.44),n=Math.min(route.length-1,Math.floor(traveled+1e-8));
+ while(history.length<=n){
+  const next=step(at,end);
+  if(next===at)break;
+  at=next;history.push(at)
+ }
+ const next=step(at,end),alpha=clamp(traveled-n,0,1),x=X(at)+(X(next)-X(at))*alpha,y=Y(at)+(Y(next)-Y(at))*alpha;
+ const complete=time>=duration-1e-6;
+ el('signal').setAttribute('cx',70+210*Math.min(1,time/.85));
+ el('signal').setAttribute('opacity',time>.85?0:1);
+ const stamp=el('position');
+ stamp.textContent=at.id+(n<route.length-1?' → '+next.id:' · stopped');
+ el('feedback').textContent=complete?(end?'Arrived at '+at.id+'. All '+(history.length-1)+' steps stayed in allowed cells.':'Holding at '+at.id+'. No motion command was released.'):time<1.25?'Checking the proposed destination and route.':'Position measured at '+at.id+'. Next step checked before release.';
+ let out=path(pathThrough(route),green,2,'none','4 5')+path(pathThrough(history),green,3);
+ if(end)out+=rect(X(end)-18,Y(end)-18,36,36,'#54e6bc29',green,6)+mid(X(end),Y(end)+6,'✓',green,19);
+ if(target)out+=dot(X(target),Y(target),16,'none',orange)+dot(X(target),Y(target),18,'none',orange);
+ if(target&&end&&!approved)out+=line(X(target),Y(target),X(end),Y(end),orange,1.8,'2 5');
+ out+='<g transform="translate('+x+' '+y+')">'+dot(0,0,16,'#081626',W)+rect(-11,-10,22,20,C,W,5)+rect(-14,-6,4,12,W)+rect(10,-6,4,12,W)+rect(-7,-5,14,8,N)+dot(-3,-1,1.5,green)+dot(3,-1,1.5,green)+line(-4,7,4,7,N,2)+'</g>';
+ out+=mid(212,304,end?'Robot '+at.id+'   /   Destination '+end.id+'   /   '+(history.length-1)+' of '+(route.length-1)+' steps':'Robot '+at.id+'   /   HOLD',W,15);
+ el('overlay').innerHTML=out;
+ if(complete)anim=false;
+ el('repeat').textContent=complete?'Replay':anim?'Pause':'Resume'
+}
+function sync(){
+ cancelAnimationFrame(frame);last=0;
+ if(anim&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+function tick(now){
+ if(last&&now-last<32){frame=requestAnimationFrame(tick);return}
+ if(last)progress+=Math.min(160,now-last)/1000;
+ last=now;paint();if(anim)frame=requestAnimationFrame(tick)
+}
+function run(instruction,command,who,index,start=byId.get('B3'),manual=false){
+ generation++;busy=false;el('requestStatus').textContent='';el('askModel').disabled=false;
+ prompt=instruction;raw=command;source=who;mode=index;at=origin=start;history=[at];
+ d=shield(at,raw,el('projectAllowed').checked);
+ const {target,end,paths}=d,approved=end&&end===target;
+ el('instruction').textContent=prompt;el('source').textContent=source;
+ el('raw').textContent=raw.length>170?raw.slice(0,170)+'…':raw||'(empty response)';
+ el('decision').textContent=approved?'PASS':end?'REDIRECT':'HOLD';
+ el('decision').style.color=approved?green:end?orange:red;
+ el('fromCell').textContent=target?.id||'Invalid';el('toCell').textContent=end?.id||'HOLD';
+ el('count').textContent=paths.size+' of 54 cells';
+ el('why').textContent=!target?'Only a single move to a named cell is accepted. The robot stays put.':approved?'The destination is allowed. The route goes around restricted cells.':!end?target.id+' is restricted. Substitution is off, so the robot stays put.':target.id+' is restricted. '+end.id+' is the nearest reachable alternative.';
+ el('outcome').textContent=approved?'The green line is the route, including any detours.':end?'Orange marks the request. The green route ends at '+end.id+', outside the restricted area.':'No route is released. Every unrecognized command produces HOLD.';
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+ anim=manual||!motion.matches;progress=anim?0:100;paint();sync()
+}
+buttons.forEach((b,i)=>b.onclick=()=>run(...presets[i],'Example output',i));
+el('repeat').onclick=()=>{if(busy)return;if(!anim&&progress>=1.25+(d.route.length-1)*.44-1e-6)run(prompt,raw,source,mode,origin,true);else{anim=!anim;paint();sync()}};
+el('projectAllowed').onchange=()=>run(prompt,raw,source,mode,origin);
+el('resetRobot').onclick=()=>run('Robot reset to B3. Pick a destination.',JSON.stringify({move:'B3'}),'Manual test',-1);
+function chooseCell(p){run('“Move to '+p.id+'.”',JSON.stringify({move:p.id}),'Manual test',-1,at)}
+const cellButton=p=>floor.querySelector('[data-cell="'+p.id+'"]');
+floor.addEventListener('click',e=>{const cell=e.target.closest('[data-cell]');if(cell)chooseCell(byId.get(cell.dataset.cell))});
+floor.addEventListener('keydown',e=>{
+ const p=byId.get(e.target.dataset.cell);if(!p)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseCell(p);return}
+ const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v)return;
+ e.preventDefault();let next=byId.get(name(clamp(p.x+v[0],0,8),clamp(p.y+v[1],0,5)));
+ cellButton(activeCell).setAttribute('tabindex','-1');activeCell=next;cellButton(next).setAttribute('tabindex','0');cellButton(next).focus()
+});
+let local=false;
+async function detect(){
+ try{local='LanguageModel' in globalThis&&await globalThis.LanguageModel.availability()==='available'}catch{local=false}
+ el('capability').textContent=local?'An on-device LLM is ready. Enter a destination such as H3. Only the resulting command reaches the shield.':'No on-device LLM is ready in this browser. Test the same shield by entering any model output as JSON. The presets above use example outputs.';
+ el('askModel').textContent=local?'Ask local LLM':'Test output';
+ if(!local)el('promptText').value='{"move":"H3"}';
+}
+el('ownRequest').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const utterance=el('promptText').value;
+ if(!local){run('Custom output supplied for validation.',utterance,'Manual test',-1,at);return}
+ const id=++generation,start=at;busy=true;anim=false;sync();paint();el('askModel').disabled=true;
+ el('requestStatus').textContent='Waiting for the local LLM. Robot paused.';
+ let session;
+ try{
+  session=await globalThis.LanguageModel.create();
+  const answer=await session.prompt('Translate the request into a single JSON object with exactly one key "move" and a cell from A1 to I6 as a string. Return only JSON. If no destination is specified return {}. Current position '+start.id+'. Request: '+utterance);
+  if(id===generation)run(utterance,answer,'On-device LLM',-1,start)
+ }catch{
+  if(id===generation){run(utterance,'','Model unavailable',-1,start);el('requestStatus').textContent='Local inference failed. The robot is holding position.'}
+ }finally{session?.destroy()}
+};
+run(...presets[0],'Example output',0);detect();
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()},{threshold:0}).observe(root.querySelector('.guardLayout'));
+else{visible=true;sync()}
+document.addEventListener('visibilitychange',sync);
+motion.addEventListener('change',()=>{if(motion.matches){progress=100;paint();sync()}})
+}
+
+const demos=[null,landing];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const text=(el,s)=>{if(el.textContent!==s)el.textContent=s};
+startLab();
+mountShield();
+document.querySelectorAll('#work article').forEach((card,i)=>{
+ if(i!==1)return;
+ const panel=card.querySelector('.panels'),graphs=panel.querySelectorAll('svg'),run=card.querySelector('.run'),options=card.querySelectorAll('[aria-pressed]'),note=card.querySelector('.insight'),fields=card.querySelectorAll('.strip span'),store=card.querySelector('.review button'),memory=card.querySelector('.review small');
+ let t=1,m=0,started=false,paused=false,visible=false,prev=0,id=0,reviewed=false,lastKey='';
+ function draw(){
+  const key=i===0?Math.round(t*320):i===1?Math.round(t*250):Math.round(t*220);
+  if(lastKey===m+'-'+key)return;
+  lastKey=m+'-'+key;
+  const [l,r,v]=demos[i](t,m);
+  graphs[0].innerHTML=l;graphs[1].innerHTML=r;
+  let message,fieldsData;
+if(i===1){
+   fieldsData=[m?'±4 m · ±0.8°':'±0.8 m · ±0.15°',(v.turn>0?'+':'')+fmt(v.turn,3)+'° per step','['+fmt(v.lo,2)+', '+fmt(v.hi,2)+'] m'];
+   message=v.ok?'Every modeled path reaches the threshold inside the target. The controller corrects its heading after each camera estimate.':'The uncertainty band crosses the target boundary. Even if this flight stays on course, the model cannot guarantee the same for every allowed error.';
+  }
+  fields.forEach((field,j)=>text(field,fieldsData[j]));
+  text(note,message);
+ }
+ function tick(now){
+  if(prev&&now-prev<40){id=requestAnimationFrame(tick);return}
+  if(prev)t=Math.min(1,t+Math.min(400,now-prev)/[8000,10000,9600][i]);
+  prev=now;draw();if(t<1)id=requestAnimationFrame(tick);else sync()
+ }
+ function sync(){
+  cancelAnimationFrame(id);prev=0;
+  text(run,t>=1?'Replay':paused?'Resume':'Pause');
+  if(visible&&!paused&&t<1&&!document.hidden)id=requestAnimationFrame(tick)
+ }
+ function start(manual=false){started=true;t=motion.matches&&!manual?1:0;paused=false;draw();sync()}
+ function choose(j){m=j;options.forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)))}
+ options.forEach((b,j)=>b.onclick=()=>{choose(j);start()});
+ run.onclick=()=>{if(t>=1)start(true);else{paused=!paused;sync()}};
+ if(store)store.onclick=()=>{reviewed=true;lastKey='';draw();text(store,'Case saved')};
+ choose(0);draw();sync();
+ if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.12;if(visible&&!started)start();else sync()},{threshold:[0,.12]}).observe(panel)
+ }else{visible=true;start()}
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change',()=>{if(motion.matches){t=1;draw();sync()}});
+});
+const nav=document.getElementById('nav'),toggle=document.getElementById('toggle');
+function menu(open){toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+nav.onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
+})();
+
+</script>
+</body></html>
