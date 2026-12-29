@@ -156,6 +156,123 @@
 #player10 .guardHead{font-size:15px}
 #player10 #raw,#player10 #py7{padding:8px;font-size:12px}
 }
+
+.grid11{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.box11{min-width:0;border:1px solid #2a4559;border-radius:12px;padding:18px;background:#081725;color:#e7f5ff}
+#rig11 p,#rig11 #reason11,#rig11 #memory11{font:15px/1.52 Arial;color:#bfd2e2;margin:10px 0}
+#rig11 #reason11{min-height:78px;padding:12px;background:#102738;border-radius:7px}
+#rig11 b{color:#83e4cd}
+#rig11 button{font-size:14px;padding:9px 12px;min-height:42px}
+#rig11 button[aria-pressed=true]{background:#184158;color:#a5eaff;border-color:#7ac9f2}
+#rig11 #fault11[aria-pressed=true]{background:#412e24;color:#ffcb87;border-color:#f5b372}
+.bar11,.top11,.legend11,.tools11,.leader11{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.top11{justify-content:space-between;font-weight:600;margin-bottom:16px;font-size:16px}
+.top11 small,#rig11 output,.tools11{color:#96d8fc;font:13px monospace}
+#rig11 svg{height:auto;display:block;width:100%}
+#rig11 .leader11 svg{flex:none;width:71px}
+.leader11{flex-wrap:nowrap;gap:16px}
+#rig11 .leader11 p{margin:4px 0}
+#rig11 .eq{font:16px/1.65 monospace;color:#d4eeff;margin:14px 0;overflow-wrap:anywhere}
+.ctrl11,.metrics11{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;margin-top:12px}
+.ctrl11 input{width:100%;display:block;accent-color:#8cd9ff;height:34px;margin:0}
+.ctrl11 output{float:right}
+.metrics11{grid-template-columns:1fr 1.4fr 1fr;color:#aec8d9;border-top:1px solid #2d4354;padding-top:14px}
+.metrics11 b{display:block;margin-top:5px;font:17px monospace}
+.legend11{font-size:13px;margin:18px 0 6px}
+.legend11 span:before{content:'━ ';font-weight:bold}
+.legend11 span:nth-child(1){color:#8ad8ff}.legend11 span:nth-child(2){color:#f1f4ff}.legend11 span:nth-child(2):before{content:'┄ '}.legend11 span:nth-child(3){color:#74efd1}.legend11 span:nth-child(4){color:#ffc17c}
+#plot11{width:100%;display:block}
+.tools11 span{padding:5px 8px;border:1px solid #34526b;border-radius:4px}
+.tools11 .on11{background:#99ead3;color:#08212d}
+.state11 rect{fill:#102535;stroke:#355267}
+.state11.on11 rect{fill:#144447;stroke:#7cead1;stroke-width:2}
+.more11{font-size:23px;font-weight:500;margin:36px 0 8px}
+@media(max-width:880px){.grid11{grid-template-columns:minmax(0,1fr)}.box11{padding:12px}.bar11 button{flex:1 1 40%}#rig11 button{font-size:13px;padding:8px}.metrics11,.ctrl11{font-size:12px;gap:5px}.metrics11 b{font-size:14px}#rig11 .eq{font-size:14px}#rig11 .leader11 svg{width:46px}#rig11 .top11{font-size:15px}#rig11 .box11>svg{width:calc(100% + 14px);margin-inline:-7px}}
+#tour12{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start;margin:18px 0}
+#tour12 [hidden]{display:none!important}
+#tour12 .rail12{display:grid;gap:6px}
+#work #tour12 .rail12 button{display:flex;align-items:center;gap:14px;text-align:left;background:transparent;border:1px solid transparent;padding:12px 10px;font-size:15px;min-width:0;color:#b8cddd}
+#tour12 .rail12 b{font:14px monospace;color:#91cef0}
+#work #tour12 .rail12 [aria-current=true]{border-color:#427f99;background:#103049;color:#ecfaff}
+#tour12 .rail12 .past12 b{color:#7de2cc}
+#tour12 .tools12{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#work #tour12 .tools12 button{font-size:14px;min-height:40px;padding:6px 12px}
+#work #tour12 #play12{background:#8fdcff;color:#042033;min-width:74px}
+#tour12 button:disabled{opacity:.44;cursor:default}
+#tour12 .track12{height:3px;background:#253f51;margin:12px 0}
+#meter12{display:block;height:100%;transform-origin:left;background:#89e5cf;transform:scaleX(0)}
+#tour12 .grid11,#tour12 .cols5{display:block;margin:0}
+#tour12 .box11,#tour12 .board5{margin:0 0 10px;min-height:460px}
+#tour12 .bar11{margin:0 0 10px}
+#tour12 .row5{margin:0 0 10px}
+#tour12 .box11>svg,#tour12 #plot11,#tour12 #net5,#tour12 #scope5{max-width:530px;margin-inline:auto}
+#tour12 #net5{max-width:360px}
+#tour12 #scope5{max-width:400px}
+#tour12 .ctrl11{max-width:510px;margin-inline:auto}
+#tour12 .mini5 strong{color:#e4f4ff}
+#tour12 .loop5{margin:8px 0}
+#tour12 #route5{padding:6px 0;margin:6px 0}
+#tour12 .cap5{margin:0 0 10px}
+#tour12 .box11 .top11{margin-bottom:12px}
+#tour12 .bar11 button{padding:6px 9px;font-size:13px;min-height:38px}
+#tour12 #play11{display:none}
+#tour12 #agent12{border-left:2px solid #74efd1;padding:9px 12px;background:#102739;color:#d0e4ee;font-size:15px}
+#tour12 #docs5{margin:12px 0}
+#tour12 .board5 .lead5{margin:10px 0}
+#tour12 .board5 #roles5{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){
+#tour12 .active12{animation:feed12 .35s ease-out}
+@keyframes feed12{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:880px){
+#tour12{display:block}
+#tour12 .rail12{grid-template-columns:repeat(6,1fr);gap:1px;margin-bottom:10px}
+#work #tour12 .rail12 button{flex-direction:column;font-size:11px;gap:5px;padding:7px 0}
+#work #tour12 .tools12 button{font-size:12px;padding:5px 7px;flex:auto;min-width:0}
+#work #tour12 #play12{min-width:50px}
+#tour12 .box11,#tour12 .board5{min-height:385px}
+#tour12 .bar11{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:4px}
+#work #tour12 .bar11 button{font-size:12px;padding:4px;min-width:0;line-height:1.25}
+#tour12 .box11>svg{margin-inline:-7px;max-width:calc(100% + 14px)}
+#tour12 .board5 #roles5>div{padding:4px 0}
+#tour12 .board5 .loop5{display:none}
+#tour12 .lab5 .row5{gap:5px}
+#tour12 .lab5 .bar5 button{padding:5px 8px}
+#tour12 .cap5{font-size:12px}
+}
+#tour12 .expand12{margin:6px 0;border:0;padding:0}
+#tour12 .expand12 summary{font:14px Arial;color:#92dcfe;padding:6px 0}
+#tour12 .box11:first-child>svg{max-width:455px}
+#tour12 .board5 #net5{max-width:320px}
+@media(max-width:880px){
+#tour12 .lab5 .cap5,#tour12 .lab5 .loop5{display:none}
+#tour12 .lab5 .row5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+#tour12 .row5 label{font-size:0;gap:0}
+#tour12 .lab5 .row5 select{font-size:13px;padding:7px 2px;min-width:0;width:100%;height:36px}
+#tour12 .lab5 .row5 .bar5{gap:3px}
+#work #tour12 .lab5 .bar5 button{min-width:32px;padding:6px 5px;font-size:12px;min-height:36px}
+#work #tour12 #play5{min-width:50px!important}
+#tour12 .lab5 .board5{font-size:13px;line-height:1.35}
+#tour12 #causes5 div{padding:3px 0;font-size:12px}
+#tour12 #task5{min-height:0;font-size:13px}
+#tour12 .lead5 svg{width:43px}
+#tour12 .lead5{font-size:14px}
+#tour12 #memo5,#tour12 #route5{font-size:11px}
+#tour12 #rig11 p,#tour12 #agent12,#tour12 #rig11 #reason11,#tour12 #rig11 #memory11{font-size:14px;line-height:1.4}
+#tour12 #rig11 .eq{margin:10px 0;font-size:13px}
+#tour12 .box11 .top11{margin-bottom:7px}
+#tour12 .tools11{gap:4px}
+#tour12 .tools11 span{padding:4px 5px}
+#tour12 .legend11{margin:9px 0;font-size:12px}
+#tour12 .metrics11{padding-top:8px;margin-top:7px}
+#tour12 .box11:first-child>svg{max-width:min(455px,100% + 14px)}
+#tour12 .board5 #net5{max-width:275px}
+}
+#about .bio13 a{color:#94ddff;text-decoration:underline;text-decoration-color:#5684a0;text-underline-offset:.19em}
+#about .bio13 a:hover,#about .bio13 a:focus-visible{color:#a2f5dc;text-decoration-color:currentColor}
+#about .bio13 strong{color:#eaf5ff;font-weight:550}
+#about .bio13 h3{font-size:clamp(21px,2vw,26px);line-height:1.26;margin:32px 0 12px;letter-spacing:-.025em}
+#about .bio13 p{line-height:1.62;margin-bottom:18px}
+@media(min-width:961px){#about .split>div:first-child{position:sticky;top:90px;align-self:start}}
 </style></head><body id="top"><a class="skip" href="#work">Skip to demonstrations</a>
 <header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 28 24 3 48 28 24 13Z M9 32 24 19 39 32 24 27Z"/></svg>Ulices Santa Cruz, <span>PhD</span></a>
 <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
@@ -174,26 +291,116 @@
 <article id="project-1" aria-labelledby="title-1">
 <div class="label">01 · Agentic AI / Hardware-in-the-loop</div>
 <h3 id="title-1">AI-Powered Engineering Laboratories</h3>
-<p class="question">When a signal freezes, which part of the lab should we test first?</p>
-<p class="description">A flight model runs on one server. The instruments and computers it talks to may be several connections away. The flight loop keeps running while AI agents trace one of 1,536 signals, rule out causes and ask you before changing a test.</p>
+<p class="question">When one wing responds late, where should an AI agent look first?</p>
+<p class="description">Watch the flight computer move both wings, then follow the agent through a fault investigation. Select a stage to stay there or try slowing the right actuator.</p>
+<span class="caseStatus">Illustrative hardware-in-the-loop lab · simulated signals · scripted agent</span>
+<div id="tour12"><div class="rail12" role="group" aria-label="Inspect a lab stage"><button data-labstep="0"><b>01</b>Loop</button><button data-labstep="1"><b>02</b>Signals</button><button data-labstep="2"><b>03</b>Agent</button><button data-labstep="3"><b>04</b>Logic</button><button data-labstep="4"><b>05</b>PXI</button><button data-labstep="5"><b>06</b>Team</button></div><div style="min-width:0"><div id="tools12" class="tools12"><button id="play12">Pause</button><button id="restart12">Restart</button><button id="next12">Next</button><button id="all12">Show all</button></div><div class="track12"><i id="meter12"></i></div><div id="rig11">
+<div class="bar11"><button id="auto11" aria-pressed="true">Pitch sweep</button><button id="manual11" aria-pressed="false">Fly manually</button><button id="fault11" aria-pressed="false">Slow right actuator</button><button id="play11">Pause</button></div>
+<div class="grid11">
+<section class="box11"><div class="top11">01 &nbsp; Flight-control loop <small id="clock11"></small></div>
+<svg viewBox="0 0 480 435" role="img" aria-label="Sidestick and twin throttle levers feed the flight computer. Its commands rotate both trailing-edge elevons. Pitch rate returns to the computer.">
+<defs>
+<linearGradient id="alu11"><stop stop-color="#263749"/><stop offset=".24" stop-color="#b4c6d1"/><stop offset=".46" stop-color="#516677"/><stop offset=".83" stop-color="#202f3e"/><stop offset="1" stop-color="#7b8e9c"/></linearGradient>
+<linearGradient id="grip11" x2=".82" y2=".26"><stop stop-color="#7991a2"/><stop offset=".16" stop-color="#425568"/><stop offset=".56" stop-color="#1b2937"/><stop offset="1" stop-color="#0d151e"/></linearGradient>
+<linearGradient id="wing11" x2=".25" y2="1"><stop stop-color="#f4fbff"/><stop offset=".38" stop-color="#b2c9d9"/><stop offset=".78" stop-color="#617f98"/><stop offset="1" stop-color="#24405a"/></linearGradient>
+<radialGradient id="rim11"><stop stop-color="#050c16"/><stop offset=".6" stop-color="#10202c"/><stop offset=".68" stop-color="#030b13"/><stop offset=".73" stop-color="#9aabba"/><stop offset=".86" stop-color="#273849"/><stop offset="1" stop-color="#92a8bb"/></radialGradient>
+<marker id="arr11" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#83dcff"/></marker>
+</defs>
+<g fill="#e4f3ff" text-anchor="middle" font-size="17"><text x="57" y="21">Sidestick</text><text x="180" y="21">Throttle</text><text x="368" y="21">Flight computer</text></g>
+<path d="M14 146L25 128H87L99 146V159H14Z" fill="url(#grip11)" stroke="#738ca1"/>
+<g transform="translate(56 136)"><g id="stick11">
+<path d="M-9 2V-30L-21-58Q-25-65-16-77L6-83Q24-74 16-60L10-40V2Z" fill="url(#alu11)"/>
+<path d="M-12-9Q-7-35-23-54L-26-78Q-26-95-10-96L12-93Q24-91 23-74L18-59L11-49Q16-41 12-36Q17-29 12-23Q17-18 12-10Z" stroke="#8799a7" fill="url(#grip11)"/>
+<path d="M-20-81L-13-90L12-87L16-72L2-61L-17-66Z" fill="#0a1420" stroke="#627584"/>
+<circle cx="-9" cy="-78" r="6" fill="#ef5744" stroke="#782c28"/><circle cx="7" cy="-78" r="7" fill="url(#alu11)"/><path d="M2-78H12M7-83V-73M-3-43L12-39M-3-32L12-29M-2-21L12-18" stroke="#8794a3"/>
+<path d="M-23-58L-19-46L-15-50L-17-60" fill="#f4945b"/></g></g>
+<ellipse cx="56" cy="144" rx="31" ry="6" fill="#0d1722" stroke="#536477"/><ellipse cx="56" cy="139" rx="26" ry="6" fill="#0d1722" stroke="#536477"/><ellipse cx="56" cy="134" rx="21" ry="6" fill="#0d1722" stroke="#536477"/><ellipse cx="56" cy="129" rx="16" ry="6" fill="#0d1722" stroke="#536477"/><ellipse cx="56" cy="124" rx="11" ry="6" fill="#0d1722" stroke="#536477"/>
+<path d="M126 150L141 83Q179 61 214 83L231 150V159H126Z" fill="url(#grip11)" stroke="#8ea3b4"/>
+<path d="M134 147L146 87H211L222 147Z" fill="#182635" stroke="#445767"/>
+<rect x="157" y="86" width="14" height="57" fill="#020813" rx="6" stroke="#536572"/>
+<g class="lever11" transform="translate(0 12)"><path d="M164 114L158 58" stroke="url(#alu11)" stroke-width="13"/><rect x="143" y="38" width="32" height="34" rx="8" fill="url(#grip11)" stroke="#9dafba"/>
+<rect x="145" y="47" width="28" height="4" fill="#d2dee7"/><text x="159" y="66" text-anchor="middle" fill="white" font-size="13">1</text></g><rect x="194" y="86" width="14" height="57" fill="#020813" rx="6" stroke="#536572"/>
+<g class="lever11" transform="translate(0 12)"><path d="M201 114L195 58" stroke="url(#alu11)" stroke-width="13"/><rect x="180" y="38" width="32" height="34" rx="8" fill="url(#grip11)" stroke="#9dafba"/>
+<rect x="182" y="47" width="28" height="4" fill="#d2dee7"/><text x="196" y="66" text-anchor="middle" fill="white" font-size="13">2</text></g>
+<g fill="#d4e7ef" font-size="9"><text x="183" y="93">TO</text><text x="183" y="115">CL</text><text x="182" y="142">ID</text></g>
+<path d="M293 64L339 39H458V127L419 157H293Z" fill="#53697b" stroke="#99afbe"/>
+<path d="M293 64L339 39H458L419 64Z" fill="#8ba1b1"/>
+<path d="M298 62l40-21" stroke="#324757" stroke-width="3"/><path d="M304 62l40-21" stroke="#324757" stroke-width="3"/><path d="M310 62l40-21" stroke="#324757" stroke-width="3"/><path d="M316 62l40-21" stroke="#324757" stroke-width="3"/><path d="M322 62l40-21" stroke="#324757" stroke-width="3"/><path d="M328 62l40-21" stroke="#324757" stroke-width="3"/><path d="M334 62l40-21" stroke="#324757" stroke-width="3"/><path d="M340 62l40-21" stroke="#324757" stroke-width="3"/><path d="M346 62l40-21" stroke="#324757" stroke-width="3"/><path d="M352 62l40-21" stroke="#324757" stroke-width="3"/><path d="M358 62l40-21" stroke="#324757" stroke-width="3"/><path d="M364 62l40-21" stroke="#324757" stroke-width="3"/><path d="M370 62l40-21" stroke="#324757" stroke-width="3"/><path d="M376 62l40-21" stroke="#324757" stroke-width="3"/><path d="M382 62l40-21" stroke="#324757" stroke-width="3"/><path d="M388 62l40-21" stroke="#324757" stroke-width="3"/><path d="M394 62l40-21" stroke="#324757" stroke-width="3"/><path d="M400 62l40-21" stroke="#324757" stroke-width="3"/><path d="M406 62l40-21" stroke="#324757" stroke-width="3"/><path d="M412 62l40-21" stroke="#324757" stroke-width="3"/><path d="M423 69l31-20" stroke="#213343" stroke-width="3"/><path d="M423 75l31-20" stroke="#213343" stroke-width="3"/><path d="M423 81l31-20" stroke="#213343" stroke-width="3"/><path d="M423 87l31-20" stroke="#213343" stroke-width="3"/><path d="M423 93l31-20" stroke="#213343" stroke-width="3"/><path d="M423 99l31-20" stroke="#213343" stroke-width="3"/><path d="M423 105l31-20" stroke="#213343" stroke-width="3"/><path d="M423 111l31-20" stroke="#213343" stroke-width="3"/><path d="M423 117l31-20" stroke="#213343" stroke-width="3"/><path d="M423 123l31-20" stroke="#213343" stroke-width="3"/><path d="M423 129l31-20" stroke="#213343" stroke-width="3"/><path d="M423 135l31-20" stroke="#213343" stroke-width="3"/><path d="M423 141l31-20" stroke="#213343" stroke-width="3"/><path d="M423 147l31-20" stroke="#213343" stroke-width="3"/>
+<rect x="293" y="64" width="126" height="93" rx="4" fill="url(#grip11)" stroke="#a5bccd"/>
+<rect x="307" y="73" width="98" height="74" rx="3" fill="#182532" stroke="#627384"/>
+<text x="356" y="86" fill="#d8e7ec" text-anchor="middle" font-family="monospace" font-size="11">FCC · A</text>
+<circle cx="300" cy="71" r="3.2" stroke="#a6b7c3" fill="#1d2a35"/><circle cx="300" cy="150" r="3.2" stroke="#a6b7c3" fill="#1d2a35"/><circle cx="412" cy="71" r="3.2" stroke="#a6b7c3" fill="#1d2a35"/><circle cx="412" cy="150" r="3.2" stroke="#a6b7c3" fill="#1d2a35"/><circle cx="327" cy="108" r="14" fill="url(#rim11)"/><circle cx="323" cy="104" r="1.35" fill="#d4b972"/><circle cx="323" cy="108" r="1.35" fill="#d4b972"/><circle cx="323" cy="112" r="1.35" fill="#d4b972"/><circle cx="327" cy="104" r="1.35" fill="#d4b972"/><circle cx="327" cy="108" r="1.35" fill="#d4b972"/><circle cx="327" cy="112" r="1.35" fill="#d4b972"/><circle cx="331" cy="104" r="1.35" fill="#d4b972"/><circle cx="331" cy="108" r="1.35" fill="#d4b972"/><circle cx="331" cy="112" r="1.35" fill="#d4b972"/><circle cx="360" cy="108" r="14" fill="url(#rim11)"/><circle cx="356" cy="104" r="1.35" fill="#d4b972"/><circle cx="356" cy="108" r="1.35" fill="#d4b972"/><circle cx="356" cy="112" r="1.35" fill="#d4b972"/><circle cx="360" cy="104" r="1.35" fill="#d4b972"/><circle cx="360" cy="108" r="1.35" fill="#d4b972"/><circle cx="360" cy="112" r="1.35" fill="#d4b972"/><circle cx="364" cy="104" r="1.35" fill="#d4b972"/><circle cx="364" cy="108" r="1.35" fill="#d4b972"/><circle cx="364" cy="112" r="1.35" fill="#d4b972"/><circle cx="389" cy="108" r="14" fill="url(#rim11)"/><circle cx="385" cy="104" r="1.35" fill="#d4b972"/><circle cx="385" cy="108" r="1.35" fill="#d4b972"/><circle cx="385" cy="112" r="1.35" fill="#d4b972"/><circle cx="389" cy="104" r="1.35" fill="#d4b972"/><circle cx="389" cy="108" r="1.35" fill="#d4b972"/><circle cx="389" cy="112" r="1.35" fill="#d4b972"/><circle cx="393" cy="104" r="1.35" fill="#d4b972"/><circle cx="393" cy="108" r="1.35" fill="#d4b972"/><circle cx="393" cy="112" r="1.35" fill="#d4b972"/><circle cx="320" cy="135" r="3" fill="#74efbb"/><circle cx="332" cy="135" r="3" fill="#74efbb"/><circle cx="344" cy="135" r="3" fill="#74efbb"/><text x="357" y="139" font-size="10" fill="#caddde">RUN</text>
+<path d="M56 160V179H258V95H292M178 160V169H245V128H292M359 158V200H148V283M359 200V283M240 337V401H463V171H407V159" stroke="#83dcff" stroke-width="1.7" fill="none" marker-end="url(#arr11)"/>
+<g fill="#96daff" font-size="15"><text x="12" y="202">Pilot input</text><text x="181" y="219">Elevon demand</text><text x="301" y="420">Pitch-rate feedback</text></g>
+<g id="packets11" fill="#a5eaff"></g>
+<g id="jet11">
+<g transform="translate(240 0) scale(-1 1)">
+<path d="M0 227Q25 232 44 252L186 305L211 299L203 321L61 342L0 353Z" fill="url(#wing11)" stroke="#bfdaee"/>
+<path d="M41 257L187 311L205 305M83 277L68 337M141 294L130 329M30 315L189 310" stroke="#354f68" fill="none"/>
+<path d="M185 305L210 286L207 313L192 317Z" fill="url(#wing11)" stroke="#a6c5d7"/>
+<path d="M50 312L183 310L180 323L51 341Z" fill="#112639"/>
+<g id="flap-1"><path d="M50 312L183 310L180 323L51 341Z" fill="#4ce3bf" stroke="#d8ffff"/><path d="M116 311L114 332M151 311L150 327M50 316L183 313" stroke="#235264"/></g>
+<path d="M49 312L183 310" stroke="#e1f6ff" stroke-dasharray="3 4"/>
+<circle cx="207" cy="300" r="3" fill="#ff644e"/></g><g transform="translate(240 0) scale(1 1)">
+<path d="M0 227Q25 232 44 252L186 305L211 299L203 321L61 342L0 353Z" fill="url(#wing11)" stroke="#bfdaee"/>
+<path d="M41 257L187 311L205 305M83 277L68 337M141 294L130 329M30 315L189 310" stroke="#354f68" fill="none"/>
+<path d="M185 305L210 286L207 313L192 317Z" fill="url(#wing11)" stroke="#a6c5d7"/>
+<path d="M50 312L183 310L180 323L51 341Z" fill="#112639"/>
+<g id="flap1"><path d="M50 312L183 310L180 323L51 341Z" fill="#ffb45e" stroke="#d8ffff"/><path d="M116 311L114 332M151 311L150 327M50 316L183 313" stroke="#235264"/></g>
+<path d="M49 312L183 310" stroke="#e1f6ff" stroke-dasharray="3 4"/>
+<circle cx="207" cy="300" r="3" fill="#46e9be"/></g>
+<path d="M240 227Q219 229 203 295L201 341Q240 367 279 341L277 295Q261 229 240 227Z" fill="url(#wing11)"/>
+<path d="M240 235V350M215 286L221 268H259L265 286" fill="none" stroke="#62788c"/>
+<path d="M203 324V289Q218 264 233 289V324" fill="url(#alu11)"/><ellipse cx="218" cy="324" rx="16" ry="14" fill="url(#rim11)"/><ellipse class="exh11" cx="218" cy="324" rx="7" ry="5" fill="#f7ab5d"/><path d="M247 324V289Q262 264 277 289V324" fill="url(#alu11)"/><ellipse cx="262" cy="324" rx="16" ry="14" fill="url(#rim11)"/><ellipse class="exh11" cx="262" cy="324" rx="7" ry="5" fill="#f7ab5d"/>
+</g>
+<g text-anchor="middle" font-family="monospace" font-size="17"><text x="106" y="383" fill="#74efd1" id="left11"/><text x="365" y="383" fill="#ffc17c" id="right11"/></g>
+</svg>
+<div class="ctrl11"><label>Stick pitch <output id="ps11"></output><input id="pitch11" type="range" min="-15" max="15" step=".1" value="0"></label><label>Throttle <output id="ts11"></output><input id="thr11" type="range" min="0" max="100" step="1" value="65"></label></div>
+</section>
+<section class="box11"><div class="top11">02 &nbsp; Signal comparison <small>8 s · 50 Hz</small></div>
+<p>Compare both surfaces with the dashed command.</p>
+<div class="legend11"><span>Stick pitch</span><span>FCC demand</span><span>Left elevon</span><span>Right elevon</span></div>
+<canvas width="960" height="480" id="plot11" role="img" aria-label="Eight-second history of stick pitch, commanded angle and measured left and right elevon angles in degrees"></canvas>
+<div class="metrics11"><div>Pitch rate<b id="q11"></b></div><div>Wing gap · RMS<b id="gap11"></b></div><div>Right lag<b id="lag11"></b></div></div>
+<p id="ex11"></p>
+<details><summary>Control law and measurements</summary>
+<div class="eq">δ* = sat(1.25s − 0.48q, ±18°)<br>τᵢ δ̇ᵢ = δ* − δᵢ<br>q̇ = 1.6(0.6 + 0.6T)δ̄ − 1.8q</div>
+<p>Stick angle s requests pitch. The flight computer subtracts pitch-rate feedback q. Normalized throttle T changes the modeled pitch response to the average elevon deflection δ̄. Both wing surfaces hinge together for pitch on this tailless aircraft. Positive angles mean trailing edge up.</p>
+<p>Actuator time constants are 80 ms left and 100 ms right. The fault raises the right value to 550 ms. Right lag maximizes normalized correlation between demand and right position over 0–800 ms. Flat traces have no reliable lag estimate. Wing gap is the root mean square of left minus right. The 20 ms model omits roll and aerodynamic coupling. Hinge motion is exaggerated.</p></details>
+</section></div>
+<div class="grid11">
+<section class="box11"><div class="top11">03 &nbsp; Supervisory agent <small>Non-real-time</small></div>
+<div class="leader11"><svg viewBox="0 0 75 72" aria-hidden="true"><path stroke="#4fa797" d="M6 22.0L27 8.0"/><path stroke="#4fa797" d="M6 22.0L27 22.0"/><path stroke="#4fa797" d="M6 22.0L27 36.0"/><path stroke="#4fa797" d="M6 22.0L27 50.0"/><path stroke="#4fa797" d="M6 22.0L27 64.0"/><path stroke="#4fa797" d="M6 36.0L27 8.0"/><path stroke="#4fa797" d="M6 36.0L27 22.0"/><path stroke="#4fa797" d="M6 36.0L27 36.0"/><path stroke="#4fa797" d="M6 36.0L27 50.0"/><path stroke="#4fa797" d="M6 36.0L27 64.0"/><path stroke="#4fa797" d="M6 50.0L27 8.0"/><path stroke="#4fa797" d="M6 50.0L27 22.0"/><path stroke="#4fa797" d="M6 50.0L27 36.0"/><path stroke="#4fa797" d="M6 50.0L27 50.0"/><path stroke="#4fa797" d="M6 50.0L27 64.0"/><path stroke="#4fa797" d="M27 8.0L48 15.0"/><path stroke="#4fa797" d="M27 8.0L48 29.0"/><path stroke="#4fa797" d="M27 8.0L48 43.0"/><path stroke="#4fa797" d="M27 8.0L48 57.0"/><path stroke="#4fa797" d="M27 22.0L48 15.0"/><path stroke="#4fa797" d="M27 22.0L48 29.0"/><path stroke="#4fa797" d="M27 22.0L48 43.0"/><path stroke="#4fa797" d="M27 22.0L48 57.0"/><path stroke="#4fa797" d="M27 36.0L48 15.0"/><path stroke="#4fa797" d="M27 36.0L48 29.0"/><path stroke="#4fa797" d="M27 36.0L48 43.0"/><path stroke="#4fa797" d="M27 36.0L48 57.0"/><path stroke="#4fa797" d="M27 50.0L48 15.0"/><path stroke="#4fa797" d="M27 50.0L48 29.0"/><path stroke="#4fa797" d="M27 50.0L48 43.0"/><path stroke="#4fa797" d="M27 50.0L48 57.0"/><path stroke="#4fa797" d="M27 64.0L48 15.0"/><path stroke="#4fa797" d="M27 64.0L48 29.0"/><path stroke="#4fa797" d="M27 64.0L48 43.0"/><path stroke="#4fa797" d="M27 64.0L48 57.0"/><path stroke="#4fa797" d="M48 15.0L69 29.0"/><path stroke="#4fa797" d="M48 15.0L69 43.0"/><path stroke="#4fa797" d="M48 29.0L69 29.0"/><path stroke="#4fa797" d="M48 29.0L69 43.0"/><path stroke="#4fa797" d="M48 43.0L69 29.0"/><path stroke="#4fa797" d="M48 43.0L69 43.0"/><path stroke="#4fa797" d="M48 57.0L69 29.0"/><path stroke="#4fa797" d="M48 57.0L69 43.0"/><circle cx="6" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="8.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="64.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="15.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="57.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/></svg><div><b>Long-term objective</b><p>Find which channel lags, test a correction in replay and keep the live loop untouched.</p></div></div>
+<div class="eq">oₖ = h(xₖ) <br>aₖ = π<sub>LLM</sub>(oₖ, mₖ, g) ∈ A<sub>allowed</sub><br>mₖ₊₁ = update(mₖ, aₖ, oₖ₊₁)</div>
+<p>Given the measured state o, memory m and goal g, the agent selects an allowed action.</p>
+<div id="agent12"></div><div style="margin-top:10px" class="tools11"><span>get</span><span>record</span><span>plot</span><span>schedule</span><span>override</span><span>review</span></div>
+<p>Overrides require approval and affect only the replay.</p></section>
+<section class="box11"><div class="top11">04 &nbsp; Diagnostic state machine</div>
+<svg viewBox="0 0 420 167" role="img" aria-label="Observe, reason and probe. Ambiguous evidence leads back to observation. A suspected lag branches to replay and review.">
+<defs><marker id="arr12" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#83dcff"/></marker></defs><g stroke="#678da6" fill="none" stroke-width="1.7" marker-end="url(#arr12)"><path d="M113 43H150"/><path d="M270 43H307"/><path d="M360 67V127H270"/><path d="M150 127H61V67"/><path d="M210 67V101"/><path d="M360 19V9H61V19"/></g>
+<g fill="#a4bcd1" font-size="13"><text x="295" y="112">Retest</text><text x="73" y="115">Monitor</text><text x="218" y="87">Nominal</text></g>
+<g class="state11" transform="translate(60 43)"><rect x="-53" y="-23" width="106" height="46" rx="7"/><text y="-2" text-anchor="middle" fill="#f2f8ff" font-size="16">Observe</text><text y="15" text-anchor="middle" fill="#99e9d8" font-size="12">Sensors</text></g><g class="state11" transform="translate(210 43)"><rect x="-53" y="-23" width="106" height="46" rx="7"/><text y="-2" text-anchor="middle" fill="#f2f8ff" font-size="16">Diagnose</text><text y="15" text-anchor="middle" fill="#99e9d8" font-size="12">LLM</text></g><g class="state11" transform="translate(360 43)"><rect x="-53" y="-23" width="106" height="46" rx="7"/><text y="-2" text-anchor="middle" fill="#f2f8ff" font-size="16">Probe</text><text y="15" text-anchor="middle" fill="#99e9d8" font-size="12">Replay</text></g><g class="state11" transform="translate(210 127)"><rect x="-53" y="-23" width="106" height="46" rx="7"/><text y="-2" text-anchor="middle" fill="#f2f8ff" font-size="16">Review</text><text y="15" text-anchor="middle" fill="#99e9d8" font-size="12">LLM + memory</text></g></svg>
+<div id="reason11" role="status"></div><div id="choice11" hidden><button id="yes11">Approve replay</button><button id="no11">Decline</button></div>
+<div id="memory11"></div><button id="clear11">Clear memory</button>
+</section></div></div>
 <div class="lab5" id="distributed">
-<div class="cap5">Proposed architecture · simulated hardware and signals · scripted agent decisions</div>
+<div class="cap5">New case · trace a frozen signal across three servers.</div>
 <div class="row5"><label>Investigate <select id="scenario5"><option>Fuel level</option><option>IRS heading</option><option>IMU acceleration</option></select></label>
 <div class="bar5"><button id="prev5" aria-label="Previous diagnostic step">←</button><button id="play5">Play</button><button id="next5" aria-label="Next diagnostic step">→</button></div></div>
 <div class="cols5">
 <div class="board5">
-<div class="mini5"><strong>Real-time loop</strong><span id="clock5"></span></div>
+<div class="mini5"><strong>05 &nbsp; PXI signal route</strong><span id="clock5"></span></div>
 <svg id="net5" viewBox="0 0 420 405" role="img" aria-label="System connectivity diagram. The sidestick and flight computer connect to PXI A. The inertial reference system and inertial measurement unit connect to PXI B. Only PXI C connects to the fuel computer. The three servers share an Ethernet switch."></svg>
 <div class="key5"><span>→ Selected signal</span><span style="color:#7ce8cc">↔ Flight loop</span><span>● Agent probe</span></div>
 <div id="route5"></div><div id="brief5"></div>
-<div class="mini5"><strong id="trace5"></strong><span>Last 2 s · replay</span></div>
+<details class="expand12" open><summary>Recorded signals</summary><div class="mini5"><strong id="trace5"></strong><span>Last 2 s · replay</span></div>
 <svg id="scope5" viewBox="0 0 420 86" role="img" aria-label="Recorded source and destination measurements"></svg>
-<div class="mini5" id="read5"></div>
+<div class="mini5" id="read5"></div></details>
 </div>
 <div class="board5 team5">
-<div class="mini5"><strong>AI supervision</strong><span>Non-real-time</span></div>
-<div class="lead5"><svg viewBox="0 0 74 72" aria-hidden="true"><g fill="none" stroke="#75e5ce" stroke-width="1.7"><path d="M16 67V55C-6 34 10 5 33 5Q58 5 60 31L68 43H59V55Q59 60 52 60H45V67"/><path d="M16 30L28 15 46 20 51 34 35 46 24 39 28 15 35 46 46 20 24 39 16 30 51 34"/></g><g fill="#9df6da"><circle cx="16" cy="30" r="3"/><circle cx="28" cy="15" r="3"/><circle cx="46" cy="20" r="3"/><circle cx="51" cy="34" r="3"/><circle cx="35" cy="46" r="3"/><circle cx="24" cy="39" r="3"/></g></svg><div><b>LLM coordinator</b><div id="task5"></div></div></div>
-<div id="roles5"></div><div class="loop5">Observe → Diagnose → Test → Review ↺</div>
+<div class="mini5"><strong>06 &nbsp; AI supervision</strong><span>Non-real-time</span></div>
+<div class="lead5"><svg viewBox="0 0 75 72" aria-hidden="true"><path stroke="#4fa797" d="M6 22.0L27 8.0"/><path stroke="#4fa797" d="M6 22.0L27 22.0"/><path stroke="#4fa797" d="M6 22.0L27 36.0"/><path stroke="#4fa797" d="M6 22.0L27 50.0"/><path stroke="#4fa797" d="M6 22.0L27 64.0"/><path stroke="#4fa797" d="M6 36.0L27 8.0"/><path stroke="#4fa797" d="M6 36.0L27 22.0"/><path stroke="#4fa797" d="M6 36.0L27 36.0"/><path stroke="#4fa797" d="M6 36.0L27 50.0"/><path stroke="#4fa797" d="M6 36.0L27 64.0"/><path stroke="#4fa797" d="M6 50.0L27 8.0"/><path stroke="#4fa797" d="M6 50.0L27 22.0"/><path stroke="#4fa797" d="M6 50.0L27 36.0"/><path stroke="#4fa797" d="M6 50.0L27 50.0"/><path stroke="#4fa797" d="M6 50.0L27 64.0"/><path stroke="#4fa797" d="M27 8.0L48 15.0"/><path stroke="#4fa797" d="M27 8.0L48 29.0"/><path stroke="#4fa797" d="M27 8.0L48 43.0"/><path stroke="#4fa797" d="M27 8.0L48 57.0"/><path stroke="#4fa797" d="M27 22.0L48 15.0"/><path stroke="#4fa797" d="M27 22.0L48 29.0"/><path stroke="#4fa797" d="M27 22.0L48 43.0"/><path stroke="#4fa797" d="M27 22.0L48 57.0"/><path stroke="#4fa797" d="M27 36.0L48 15.0"/><path stroke="#4fa797" d="M27 36.0L48 29.0"/><path stroke="#4fa797" d="M27 36.0L48 43.0"/><path stroke="#4fa797" d="M27 36.0L48 57.0"/><path stroke="#4fa797" d="M27 50.0L48 15.0"/><path stroke="#4fa797" d="M27 50.0L48 29.0"/><path stroke="#4fa797" d="M27 50.0L48 43.0"/><path stroke="#4fa797" d="M27 50.0L48 57.0"/><path stroke="#4fa797" d="M27 64.0L48 15.0"/><path stroke="#4fa797" d="M27 64.0L48 29.0"/><path stroke="#4fa797" d="M27 64.0L48 43.0"/><path stroke="#4fa797" d="M27 64.0L48 57.0"/><path stroke="#4fa797" d="M48 15.0L69 29.0"/><path stroke="#4fa797" d="M48 15.0L69 43.0"/><path stroke="#4fa797" d="M48 29.0L69 29.0"/><path stroke="#4fa797" d="M48 29.0L69 43.0"/><path stroke="#4fa797" d="M48 43.0L69 29.0"/><path stroke="#4fa797" d="M48 43.0L69 43.0"/><path stroke="#4fa797" d="M48 57.0L69 29.0"/><path stroke="#4fa797" d="M48 57.0L69 43.0"/><circle cx="6" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="8.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="64.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="15.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="57.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/></svg><div><b>LLM coordinator</b><div id="task5"></div></div></div>
+<details class="expand12" open><summary>Agent assignments</summary><div id="roles5"></div></details><div class="loop5">Observe → Diagnose → Test → Review ↺</div>
 <div class="mini5"><strong>Possible causes</strong><span id="count5"></span></div>
 <div id="causes5"></div>
 <div id="note5" role="status"></div>
@@ -214,7 +421,7 @@
 <p>Only the isolated replay accepts a temporary override or a port change. A passing replay supports the proposed explanation. It cannot certify a hardware repair. The clock, agents and telemetry are browser simulations. No live LLM or physical hardware is connected.</p></div></div>
 </details>
 </div>
-<details id="basic5"><summary>Explore a simpler loop with the sidestick and flight computer</summary>
+</div></div><details id="basic5"><summary>Explore a simpler loop with the sidestick and flight computer</summary>
 <p class="question">Can an AI agent find a frozen signal in a flight simulator?</p>
 <p class="description">The pilot moves the stick left. The simulated aircraft turns left, but the flight computer still sees a right turn. Watch the agent trace the signal to find where it stopped updating.</p>
 <div class="storyWrap"><div class="labOverview">
@@ -253,10 +460,7 @@
 </g>
 <g fill="#77ebcc" text-anchor="middle" font-size="14"><text x="260" y="273">Observe</text><text x="94" y="273">Act</text><circle id="obs43" r="4"/><circle id="act43" r="4"/></g>
 <g stroke="#76e8cc" stroke-width="1.5" fill="none">
-<path d="M159 308v-7q-14-9-10-28c5-28 51-30 56 1l7 13h-8v11q0 4-5 4h-10v6Z"/>
-<path d="M158 275l13-11 16 3 9 12-14 12-11-27-3 21 19-18-5 24-14-6-10-10 38 4" fill="none" stroke-width="1" opacity=".8"/>
-<g id="neurons43" fill="#b7ffef"><circle cx="158" cy="275" r="3"/><circle cx="171" cy="264" r="3"/><circle cx="168" cy="285" r="3"/><circle cx="187" cy="267" r="3"/><circle cx="182" cy="291" r="3"/><circle cx="196" cy="279" r="3"/></g>
-</g><text x="180" y="331" text-anchor="middle" fill="#82efd1" font-weight="bold" font-size="16">AI agent · LLM</text>
+<svg x="145" y="246" width="70" height="72" viewBox="0 0 75 72" aria-hidden="true"><path stroke="#4fa797" d="M6 22.0L27 8.0"/><path stroke="#4fa797" d="M6 22.0L27 22.0"/><path stroke="#4fa797" d="M6 22.0L27 36.0"/><path stroke="#4fa797" d="M6 22.0L27 50.0"/><path stroke="#4fa797" d="M6 22.0L27 64.0"/><path stroke="#4fa797" d="M6 36.0L27 8.0"/><path stroke="#4fa797" d="M6 36.0L27 22.0"/><path stroke="#4fa797" d="M6 36.0L27 36.0"/><path stroke="#4fa797" d="M6 36.0L27 50.0"/><path stroke="#4fa797" d="M6 36.0L27 64.0"/><path stroke="#4fa797" d="M6 50.0L27 8.0"/><path stroke="#4fa797" d="M6 50.0L27 22.0"/><path stroke="#4fa797" d="M6 50.0L27 36.0"/><path stroke="#4fa797" d="M6 50.0L27 50.0"/><path stroke="#4fa797" d="M6 50.0L27 64.0"/><path stroke="#4fa797" d="M27 8.0L48 15.0"/><path stroke="#4fa797" d="M27 8.0L48 29.0"/><path stroke="#4fa797" d="M27 8.0L48 43.0"/><path stroke="#4fa797" d="M27 8.0L48 57.0"/><path stroke="#4fa797" d="M27 22.0L48 15.0"/><path stroke="#4fa797" d="M27 22.0L48 29.0"/><path stroke="#4fa797" d="M27 22.0L48 43.0"/><path stroke="#4fa797" d="M27 22.0L48 57.0"/><path stroke="#4fa797" d="M27 36.0L48 15.0"/><path stroke="#4fa797" d="M27 36.0L48 29.0"/><path stroke="#4fa797" d="M27 36.0L48 43.0"/><path stroke="#4fa797" d="M27 36.0L48 57.0"/><path stroke="#4fa797" d="M27 50.0L48 15.0"/><path stroke="#4fa797" d="M27 50.0L48 29.0"/><path stroke="#4fa797" d="M27 50.0L48 43.0"/><path stroke="#4fa797" d="M27 50.0L48 57.0"/><path stroke="#4fa797" d="M27 64.0L48 15.0"/><path stroke="#4fa797" d="M27 64.0L48 29.0"/><path stroke="#4fa797" d="M27 64.0L48 43.0"/><path stroke="#4fa797" d="M27 64.0L48 57.0"/><path stroke="#4fa797" d="M48 15.0L69 29.0"/><path stroke="#4fa797" d="M48 15.0L69 43.0"/><path stroke="#4fa797" d="M48 29.0L69 29.0"/><path stroke="#4fa797" d="M48 29.0L69 43.0"/><path stroke="#4fa797" d="M48 43.0L69 29.0"/><path stroke="#4fa797" d="M48 43.0L69 43.0"/><path stroke="#4fa797" d="M48 57.0L69 29.0"/><path stroke="#4fa797" d="M48 57.0L69 43.0"/><g id="neurons43"><circle cx="6" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="6" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="8.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="22.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="36.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="50.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="27" cy="64.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="15.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="48" cy="57.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="29.0" r="3.7" fill="#91ffda" stroke="#123e43"/><circle cx="69" cy="43.0" r="3.7" fill="#91ffda" stroke="#123e43"/></g></svg></g><text x="180" y="331" text-anchor="middle" fill="#82efd1" font-weight="bold" font-size="16">AI agent · LLM</text>
 </svg>
 <div class="labStory">
 <div class="label">Flight test · simulation</div>
@@ -386,10 +590,19 @@
 </section><section class="wrap block" id="research"><h2>Publications &amp; theses</h2><a class="row" href="https://arxiv.org/abs/2601.17556"><small>Preprint 2026</small><span>Correct-by-construction vision-based pose estimation using geometric generative models</span><b>↗</b></a><a class="row" href="https://ieeexplore.ieee.org/document/10384107"><small>CDC 2023</small><span>Certified vision-based state estimation for auto landing systems using mixed-monotone reachability analysis</span><b>↗</b></a><a class="row" href="https://link.springer.com/chapter/10.1007/978-3-031-06773-0_11"><small>NFM 2022</small><span>NNLander-VeriF — Neural network verification for vision-based autonomous aircraft landing</span><b>↗</b></a><a class="row" href="https://ieeexplore.ieee.org/document/9993239"><small>CDC 2022</small><span>Safe-by-Repair — Repairing unsafe two-level lattice neural network controllers through convex optimization</span><b>↗</b></a><a class="row" href="https://ieeexplore.ieee.org/document/9683009"><small>CDC 2021</small><span>Provably safe model-based meta reinforcement learning</span><b>↗</b></a><a class="row" href="https://www.ion.org/publications/abstract.cfm?articleID=17029"><small>GNSS 2019</small><span>Orbit modeling for simultaneous tracking and navigation using LEO satellite signals</span><b>↗</b></a><a class="row" href="https://iafastro.directory/iac/paper/id/47912/summary/"><small>IAF 2018</small><span>Networked and distributed cooperative attitude control of fractionated small satellites</span><b>↗</b></a><a class="row" href="https://img1.wsimg.com/blobby/go/56fa6d1e-7817-42c9-80b4-e694dbc5c2ad/downloads/University_of_California_Irvine_Thesis___Ulice.pdf?ver=1793737668073"><small>PhD · PDF</small><span>Formal Verification of Vision-Based AI-Controlled Cyber-Physical Vehicles</span><b>↗</b></a><a class="row" href="https://img1.wsimg.com/blobby/go/56fa6d1e-7817-42c9-80b4-e694dbc5c2ad/downloads/bd8bb462-9be7-4291-beac-d4b753b9a42e/Masters_Thesis.pdf?ver=1793737668073"><small>MSc · PDF</small><span>Predictive Networked Attitude Control of Fractionated Satellites</span><b>↗</b></a></section>
 
 <section class="wrap block" id="about">
-<div class="split"><div><span class="sectionKicker">About me</span><h2>From mathematical models to hardware</h2></div>
-<div><p>I’m Ulices Santa Cruz, an engineer and researcher based in Irvine. My work follows a question I first studied in autonomous flight. When a machine acts on an imperfect view of the world, what can we still guarantee?</p>
-<p>At UC Irvine, I studied how vision errors affect aircraft landing. At Applied Dynamics International, I work on real-time simulation and hardware-in-the-loop testing. I also led the development of a prototype that helps engineers find relevant documentation and turn test requests into Python.</p>
-<p>I’m interested in bringing those methods to robotics, where a decision has to hold up once a machine moves.</p></div></div>
+<div class="split"><div><span class="sectionKicker">About me</span><h2>From mathematical models to aircraft hardware</h2></div>
+<div class="bio13">
+<p>I’m Ulices Santa Cruz, an engineer and researcher based in Irvine, California. As a Solutions Engineer at <a href="https://www.adi.com/" target="_blank" rel="noopener noreferrer">Applied Dynamics International (ADI)</a>, I’ve worked full time as an on-site simulation engineering consultant for <a href="https://www.jetzero.aero/" target="_blank" rel="noopener noreferrer">JetZero</a>, helping develop its Blended Wing Body (BWB) aircraft.</p>
+<h3>Bringing two integration labs online</h3>
+<p>I helped design, build and bring two system integration laboratories into operation. Each answers a different question about how the aircraft will behave.</p>
+<p>In the <strong>Flying Qualities Lab (FQL)</strong>, we evaluate and refine the aircraft’s control laws. When a pilot moves the sidestick, we can follow the command through the flight computer and see how the simulated aircraft responds.</p>
+<p>In the <strong>Integration Test Facility (ITF)</strong>, we connect physical aircraft systems to real-time simulations and test them together in a closed loop. We use software-in-the-loop, hardware-in-the-loop and pilot-in-the-loop tests to study how those systems interact.</p>
+<p>I also led the development of an AI prototype that helps engineers find relevant documentation and turn test requests into Python scripts.</p>
+<h3>Safety under perception uncertainty</h3>
+<p>I earned my PhD in Electrical Engineering and Computer Science at UC Irvine. I worked with <a href="https://engineering.uci.edu/directory/shoukry_yasser.php" target="_blank" rel="noopener noreferrer">Professor Yasser Shoukry</a> in the <a href="https://rcpsl.eng.uci.edu/" target="_blank" rel="noopener noreferrer">Resilient Cyber-Physical Systems Lab</a>, studying autonomous aircraft landing and self-driving vehicles.</p>
+<p>If a camera misjudges the runway centerline, can the aircraft still land safely? I combined computer vision and machine learning with control theory and formal methods to bound those errors and determine which trajectories remained possible under specified conditions.</p>
+<p>Before my doctoral studies, I worked at Honeywell Aerospace. I hold an MSc in Astronautics and Space Engineering from Cranfield University and a bachelor’s degree in Mechatronics Engineering from Universidad Autónoma de Baja California.</p>
+</div></div>
 <div class="history"><div><h3>Industry experience</h3>
 <p><b>Applied Dynamics International</b>Solutions Engineer<br><small>Jun 2024 – Present</small></p>
 <p><b>Amazon Web Services AI Labs</b>Applied Scientist Intern<br><small>Jun – Sep 2023</small></p>
@@ -1219,7 +1432,7 @@ function network(){
  $('net').setAttribute('aria-label','PXI A connects to the sidestick and flight computer. PXI B serves the IRS and IMU. Only PXI C connects to the fuel computer. Selected path from '+current.ports.join(' to '));
  put('route',current.ports.join(' → '));put('trace',current.label)
 }
-function value(t){return current.a+(current.b-current.a)*Math.max(0,Math.min(1,(t-20)/40))}
+function value(t){let u=Math.max(0,Math.min(1,(t-6)/88));return current.a+(current.b-current.a)*(u*u*(3-2*u)+Math.sin(Math.PI*u)**2*(.21*Math.sin(18*u)+.09*Math.sin(35*u)))}
 function measure(k,t){return k>current.fault?current.a:value(t)}
 function val(n){return +n.toFixed(2)+current.unit}
 function plan(){
@@ -1352,4 +1565,203 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 })();
 
 </script>
-</body></html>
+<script>
+(()=>{
+const $=s=>document.getElementById(s+'11'),root=$('rig'),list=s=>[...root.querySelectorAll(s)],txt=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+const colors=['#8ad8ff','#f1f4ff','#74efd1','#ffc17c'],ctx=$('plot').getContext('2d'),sin=Math.sin;
+let t=-8,q=0,l=0,r=0,s=0,T=.65,d=0,auto=true,fault=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false;
+let reviewed=false,buf=[],step=0,due=0,mem=[],sample=[],waiting=false,lag=null,gap=0,done=false;
+function advance(){
+ t+=.02;
+ if(auto){
+  s=(7.7*sin(1.53*t)+3.3*sin(3.82*t+.5)+1.6*sin(6.1*t))*(.84+.16*sin(.6*t));
+  T=.61+.19*sin(.93*t+.4)+.05*sin(2.7*t);
+ }else{s=+$('pitch').value;T=+$('thr').value/100}
+ d=Math.max(-18,Math.min(18,1.25*s-.48*q));
+ l+=(d-l)*.25;r+=(d-r)*(fault?.02/.55:.2);
+ q+=.02*(1.6*(.6+.6*T)*(l+r)/2-1.8*q);
+ buf.push([s,d,l,r,q]);if(buf.length>401)buf.shift()
+}
+for(let i=0;i<400;i++)advance();t=0;
+const rms=a=>Math.sqrt(a.reduce((v,p)=>v+(p[2]-p[3])**2,0)/a.length);
+function measure(){
+ gap=rms(buf);let best=-1;lag=null;
+ for(let k=0;k<=40;k++){
+  let a=0,b=0,ab=0,aa=0,bb=0,n=buf.length-40;
+  for(let j=40;j<buf.length;j++){const x=buf[j-k][1],y=buf[j][3];a+=x;b+=y;ab+=x*y;aa+=x*x;bb+=y*y}
+  const va=aa-a*a/n,vb=bb-b*b/n;if(Math.min(va,vb)<.04*n)continue;
+  const cor=(ab-a*b/n)/Math.sqrt(va*vb);
+  if(cor>best&&cor>.5){best=cor;lag=k*20}
+ }
+ txt('gap',gap.toFixed(2)+'°');txt('lag',lag==null?'—':lag+' ms');
+ txt('ex',lag==null?'Move the stick through a wider range to estimate lag.':gap>1?'The amber and green traces diverge. Check the right actuator against demand.':'Both surfaces track the same demand. The dashed trace leads the measured response.');
+}
+function graph(){
+ const c=ctx;c.clearRect(0,0,960,480);c.font='25px monospace';c.fillStyle='#a9bfd2';c.textAlign='right';
+ for(let v of [18,9,0,-9,-18]){
+  const y=222-v*10.7;c.fillText(v+'°',72,y+8);c.fillStyle=v?'#20384a':'#547183';c.fillRect(86,y,842,2);c.fillStyle='#a9bfd2'
+ }
+ c.textAlign='center';for(let i=0;i<=4;i++)c.fillText(i?i===4?'now':(2*i-8)+'s':'−8s',90+i*207,464);
+ colors.forEach((col,k)=>{
+  c.beginPath();c.strokeStyle=col;c.lineWidth=k===1?3:5;c.setLineDash(k===1?[11,9]:[]);
+  buf.forEach((p,j)=>c.lineTo(88+j*840/(buf.length-1),222-p[k]*10.7));c.stroke();c.setLineDash([]);
+  c.beginPath();c.arc(928,222-buf.at(-1)[k]*10.7,6,0,Math.PI*2);c.fillStyle=col;c.fill()
+ })
+}
+const tracks=['M56 160V179H258V95H292','M178 160V169H245V128H292','M359 158V200H148V283','M359 158V283','M240 337V401H463V171H407V159'].map((d,i)=>{
+ const a=document.createElementNS('http://www.w3.org/2000/svg','path'),b=document.createElementNS(a.namespaceURI,'circle');a.setAttribute('d',d);a.setAttribute('fill','none');b.setAttribute('r',3.8);$('packets').append(a,b);return [a,b,a.getTotalLength()]
+});
+function paint(){
+ if(auto){$('pitch').value=s;$('thr').value=T*100}
+ txt('clock',t.toFixed(1)+' s');txt('ps',s.toFixed(1)+'°');txt('ts',Math.round(T*100)+'%');txt('q',q.toFixed(1)+'°/s');
+ $('stick').setAttribute('transform','rotate('+(-s*1.15)+')');
+ list('.lever11').forEach(n=>n.setAttribute('transform','translate(0 '+(30-30*T)+')'));
+ list('.exh11').forEach(n=>n.setAttribute('opacity',T*.82));
+ [l,r].forEach((v,i)=>{
+  txt(i?'right':'left',(i?'R  ':'L  ')+(v>0?'+':'')+v.toFixed(1)+'°');
+  const a=v*Math.PI/180,scale=Math.cos(a)-2.6*Math.sin(a),shear=(scale-1)*2/133;
+  document.getElementById('flap'+(i?1:-1)).setAttribute('transform','matrix(1 '+shear+' 0 '+scale+' 0 '+(312*(1-scale)-50*shear)+')')
+ });
+ $('jet').setAttribute('transform','translate(0 '+(-q*.5)+')');
+ tracks.forEach(([a,b,len],i)=>{const p=a.getPointAtLength(len*((t*.95+i*.17+1)%1));b.setAttribute('cx',p.x);b.setAttribute('cy',p.y)});
+ graph()
+}
+function state(n,act,message){
+ list('.state11').forEach((e,j)=>e.classList.toggle('on11',j===n));
+ list('.tools11 span').forEach(e=>e.classList.toggle('on11',e.textContent===act));
+ document.getElementById('agent12').textContent=message;txt('reason',message);txt('memory','Session memory · '+(mem.slice(-2).join(' / ')||'No reviewed tests yet.'));
+ $('choice').hidden=!waiting
+}
+function reset(){
+ waiting=done=false;step=0;due=t;sample=[];agent()
+}
+function agent(){
+ if(waiting||t<due)return;
+ due=t+2;
+ if(step===0){
+  state(0,'get',reviewed?'A prior replay reduced the wing gap. Prioritize a fresh actuator comparison before proposing another test.':'Read the stick, flight computer and both wing positions. Both actuators receive one common pitch demand.');step=reviewed?2:1
+ }else if(step===1){
+  state(0,'record','Record the same two seconds on both channels. Matching timestamps keep timing skew out of the comparison.');step=2
+ }else if(step===2){
+  sample=buf.slice(-101);let e=rms(sample);
+  if(Math.max(...sample.map(p=>p[1]))-Math.min(...sample.map(p=>p[1]))<1){
+   state(0,'schedule','Too little motion to compare the actuators. Schedule another sample. Move the stick or select Pitch sweep.');step=0;return
+  }
+  state(1,'plot','Two-second wing gap '+e.toFixed(2)+'° RMS. '+(e>1?'Above the 1° demo threshold. Check which actuator departs from demand.':'Below the 1° demo threshold. Continue monitoring.'));step=e>1?3:4;
+ }else if(step===3){
+  const err=i=>Math.sqrt(sample.reduce((a,p)=>a+(p[i]-p[1])**2,0)/sample.length);
+  if(err(3)<=err(2)||done){state(3,'review','Continue observing. No new right-channel test is needed for this configuration.');step=0;return}
+  waiting=true;state(2,'override','Tracking error · L '+err(2).toFixed(2)+'°, R '+err(3).toFixed(2)+'°. Test the lag hypothesis by restoring the nominal right time constant in an isolated replay?')
+ }else{state(3,'review','Both wings agree within the comparison threshold. Return to observation. Select Slow right actuator to introduce a fault.');step=0}
+}
+function approve(ok){
+ if(!waiting)return;
+ let rr=sample[0][3],sim=sample.map((p,i)=>{if(i)rr+=(p[1]-rr)*.2;return [p[0],p[1],p[2],rr]});
+ const before=rms(sample),after=rms(sim);
+ let msg=ok?'Wing gap '+before.toFixed(2)+'° → '+after.toFixed(2)+'° RMS. '+(after<before?'The replay supports the lag hypothesis.':'The replay is inconclusive.'):'Replay declined.';
+ if(ok)reviewed=after<before;mem.push(msg);waiting=false;done=true;step=0;due=t+5;
+ state(3,'review',msg+' Live commands unchanged.'); 
+}
+$('yes').onclick=()=>approve(true);$('no').onclick=()=>approve(false);
+$('clear').onclick=()=>{mem=[];reviewed=false;reset()};
+function controls(){
+ $('auto').setAttribute('aria-pressed',auto);$('manual').setAttribute('aria-pressed',!auto);$('fault').setAttribute('aria-pressed',fault);
+ txt('play',paused?'Play':'Pause')
+}
+function change(a){auto=a;controls();reset()}
+$('auto').onclick=()=>change(true);$('manual').onclick=()=>change(false);
+for(const id of ['pitch','thr'])$(id).oninput=()=>{if(auto)change(false);if(paused){advance();measure();paint()}};
+$('fault').onclick=()=>{fault=!fault;controls();reset()};
+$('play').onclick=()=>{paused=!paused;controls();sync()};
+let frame,last=0,acc=0,lastPlot=0,lastMeasure=0;
+function tick(now){
+ acc+=last?Math.min(1000,now-last):0;last=now;
+ while(acc>=20){advance();acc-=20}
+ if(now-lastMeasure>240){measure();agent();lastMeasure=now}
+ if(now-lastPlot>32){paint();lastPlot=now}
+ frame=requestAnimationFrame(tick)
+}
+function sync(){cancelAnimationFrame(frame);last=0;if(visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)}
+controls();measure();paint();reset();
+root.addEventListener('observe12',()=>{if(!waiting&&!done)reset()});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(root);
+document.addEventListener('visibilitychange',sync)
+})();
+
+</script><script>
+(()=>{
+const $=id=>document.getElementById(id), tour=$('tour12'),rig=$('rig11'),lab=$('distributed');
+const panels=[...tour.querySelectorAll('.box11,.board5')],tabs=[...tour.querySelectorAll('[data-labstep]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const times=[6500,7000,6200,9000,9200,12000];
+let n=0,ms=0,all=false,playing=!reduce.matches,ended=false,view=false,last=0,raf=0;
+const bar=rig.querySelector('.bar11');
+for(const item of tour.querySelectorAll('.expand12'))item.open=!matchMedia('(max-width:880px)').matches;
+function status(){
+ $('play12').textContent=ended?'Replay':playing?'Pause':'Play';
+ $('play12').disabled=all;$('all12').textContent=all?'Guided view':'Show all';
+ $('next12').disabled=all||n===5;
+ $('meter12').style.transform='scaleX('+(all||ended?1:(n+Math.min(1,ms/times[n]))/6)+')'
+}
+function frame(now){
+ if(last)ms+=Math.min(1000,now-last);
+ last=now;
+ if(ms>=times[n]){
+  if(n<5){show(n+1,true);return}
+  playing=false;ended=true;status();return
+ }
+ status();raf=requestAnimationFrame(frame)
+}
+function sync(){
+ cancelAnimationFrame(raf);last=0;status();
+ if(view&&playing&&!document.hidden)raf=requestAnimationFrame(frame)
+}
+function hold(){playing=false;sync()}
+function show(i,run){
+ n=i;playing=run&&!all;ended=false;ms=0;
+ tabs.forEach((b,j)=>{b.setAttribute('aria-current',String(!all&&j===i));b.classList.toggle('past12',!all&&j<i)});
+ panels.forEach((p,j)=>{p.hidden=!all&&j!==i;p.classList.toggle('active12',!all&&i===j)});
+ bar.hidden=!all&&n>1;
+ $('play11').style.display=all?'inline-block':'none';
+ rig.hidden=!all&&i>3;lab.hidden=!all&&i<4;
+ if(!all&&i===4&&run)$('scenario5').dispatchEvent(new Event('change'));
+ if(!all&&i===2&&run)rig.dispatchEvent(new Event('observe12'));
+ sync()
+}
+tabs.forEach((b,i)=>b.onclick=()=>{all=false;show(i,false)});
+$('play12').onclick=()=>{
+ if(ended){restart();return}
+ playing=!playing;
+ if(!playing&&n<4&&$('play11').textContent==='Pause')$('play11').click();
+ else if(playing&&n<4&&$('play11').textContent==='Play')$('play11').click();
+ if(n>=4&&((playing&&$('play5').textContent==='Play')||(!playing&&$('play5').textContent==='Pause')))$('play5').click();
+ sync()
+};
+function restart(){
+ all=false;
+ if($('play11').textContent==='Play')$('play11').click();
+ $('auto11').click();show(0,true)
+}
+$('restart12').onclick=restart;
+$('all12').onclick=()=>{all=!all;show(n,false)};
+$('next12').onclick=()=>show(Math.min(5,n+1),playing);
+function inspect(){
+ if(playing)hold();
+ if($('play11').textContent==='Play'&&!reduce.matches)$('play11').click()
+}
+rig.addEventListener('input',inspect);
+rig.addEventListener('click',e=>{
+ if(e.target.closest('summary,#manual11,#clear11'))inspect();
+ if(e.target.closest('#yes11,#no11')&&playing)ms=times[3]-4500;
+ if(e.target.closest('#fault11')&&playing)ms=0
+});
+lab.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button,summary,select,input'))hold()});
+lab.addEventListener('change',e=>{if(e.isTrusted)hold()});
+$('basic5').addEventListener('toggle',()=>{if($('basic5').open)hold()});
+document.addEventListener('visibilitychange',sync);
+reduce.addEventListener('change',()=>{if(reduce.matches)hold()});
+new IntersectionObserver(([e])=>{view=e.isIntersecting;sync()},{rootMargin:'0px 0px -28% 0px'}).observe($('tools12'));
+show(0,playing)
+})();
+
+</script></body></html>
