@@ -1,12 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07111e">
 <title>Ulices Santa Cruz, PhD | AI &amp; Autonomous Systems Engineer</title>
 <meta name="description" content="Explore Ulices Santa Cruz’s work on AI agents for test labs, autonomous flight and formal verification through three interactive engineering models.">
 <link rel="stylesheet" href="style.css">
 
-</head><body id="top"><a class="skip" href="#work">Skip to demonstrations</a>
+<style>
+:root{color-scheme:dark;color-scheme:only dark}
+#work article,#work svg{color-scheme:only dark}
+#work #cockpit,#work #map,#project-2 svg,#work #floor{background:#091a29}
+#work #cockpit text,#project-2 svg text,#floor text{font-weight:500}
+#work #cockpit g[font-weight="bold"] text,#work #cockpit>text:last-child{font-weight:700}
+#project-2 svg text{font-size:16px!important}
+#work #floor [data-cell]:hover rect,#work #floor [data-cell]:focus-visible rect{stroke:#fff;stroke-width:2.5}
+#work #floor [data-cell] text{font-weight:700}
+#work #cockpit #neurons43{stroke:#132e38;stroke-width:.85}
+</style></head><body id="top"><a class="skip" href="#work">Skip to demonstrations</a>
 <header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 28 24 3 48 28 24 13Z M9 32 24 19 39 32 24 27Z"/></svg>Ulices Santa Cruz, <span>PhD</span></a>
 <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
 <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#research">Publications</a><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#contact">Contact ↗</a></nav></header>
@@ -30,9 +41,9 @@
 <svg id="cockpit" viewBox="0 0 360 350" role="img" aria-label="The sidestick sends the pilot’s request to the flight computer. The computer controls a simulated aircraft and receives its measured turn rate. An AI agent observes both readings and requests diagnostic checks.">
 <defs>
 <linearGradient id="metal43" x2="1" y2=".4"><stop stop-color="#367fa6"/><stop offset=".48" stop-color="#c1eeff"/><stop offset="1" stop-color="#438aaf"/></linearGradient>
-<pattern id="grid43" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12293a" stroke-width=".8"/></pattern>
+
 </defs>
-<rect width="360" height="350" fill="url(#grid43)"/>
+
 <g fill="none" stroke="#86d8ff" stroke-width="1.7">
 <path d="M103 48H222m-7 -4 7 4-7 4"/>
 <path d="M311 93V174Q311 184 300 184H264m6 -4-6 4 6 4"/>
@@ -43,11 +54,11 @@
 <text x="162" y="38">Pilot input</text><text x="282" y="145">Control</text><text x="115" y="136">Feedback</text>
 </g>
 <g fill="#83dcff"><circle id="pilot43" r="3.4"/><circle id="control43" r="3.4"/><circle id="rate43" r="3.4"/></g>
-<g stroke="#91dfff" fill="#163e57" stroke-width="1.4">
+<g stroke="#91dfff" fill="none" stroke-width="1.4">
 <path d="M32 69l8-8h38l8 8v5H32Z"/><path d="M40 69H78M47 61l5-6h15l4 6"/>
-<g id="stick43"><path d="M56 58V40L46 30V18Q46 13 52 13H69L75 20V32L67 40V58Z" fill="#20506c"/><path d="M51 32h18M57 39h9m-9 5h9m-9 5h9"/><rect x="53" y="19" width="11" height="7" rx="2" fill="#a1def9"/><circle cx="70" cy="23" r="2.6" fill="#ffc279" stroke="none"/></g>
-<path d="M234 28l15-12h65l-15 12Zm65 0 15-12v41l-15 12Z" fill="#284e68"/>
-<rect x="234" y="28" width="65" height="41" rx="3" fill="#102739"/>
+<g id="stick43"><path d="M56 58V40L46 30V18Q46 13 52 13H69L75 20V32L67 40V58Z" fill="none"/><path d="M51 32h18M57 39h9m-9 5h9m-9 5h9"/><rect x="53" y="19" width="11" height="7" rx="2" fill="#a1def9"/><circle cx="70" cy="23" r="2.6" fill="#ffc279" stroke="none"/></g>
+<path d="M234 28l15-12h65l-15 12Zm65 0 15-12v41l-15 12Z" fill="none"/>
+<rect x="234" y="28" width="65" height="41" rx="3" fill="none"/>
 <path d="M241 32v32m51-32v32M249 37h23m-23 5h23m-23 5h23m-23 5h23m-23 5h23M308 28v25m-5-21v25"/>
 <circle id="led43" cx="282" cy="39" r="3" fill="#6be7c9" stroke="none"/><circle cx="282" cy="55" r="4"/>
 </g>
@@ -61,7 +72,7 @@
 <path d="M228 281l-6 4 6 4M41 184l4-7 4 7"/>
 </g>
 <g fill="#77ebcc" text-anchor="middle" font-size="14"><text x="260" y="273">Observe</text><text x="94" y="273">Act</text><circle id="obs43" r="4"/><circle id="act43" r="4"/></g>
-<g stroke="#76e8cc" stroke-width="1.5" fill="#103538">
+<g stroke="#76e8cc" stroke-width="1.5" fill="none">
 <path d="M159 308v-7q-14-9-10-28c5-28 51-30 56 1l7 13h-8v11q0 4-5 4h-10v6Z"/>
 <path d="M158 275l13-11 16 3 9 12-14 12-11-27-3 21 19-18-5 24-14-6-10-10 38 4" fill="none" stroke-width="1" opacity=".8"/>
 <g id="neurons43" fill="#b7ffef"><circle cx="158" cy="275" r="3"/><circle cx="171" cy="264" r="3"/><circle cx="168" cy="285" r="3"/><circle cx="187" cy="267" r="3"/><circle cx="182" cy="291" r="3"/><circle cx="196" cy="279" r="3"/></g>
@@ -176,7 +187,7 @@
 <section class="wrap block" id="contact"><span class="sectionKicker">Contact</span><h2>Let’s talk engineering.</h2><p>I welcome conversations about engineering and applied research roles in AI, robotics, autonomous systems and verification.</p><div class="actions"><a class="primary" href="mailto:usantacr@uci.edu">usantacr@uci.edu ↗</a><a class="secondary" href="https://www.linkedin.com/in/ulicessantacruz">LinkedIn ↗</a></div></section></main>
 <footer class="wrap">© Ulices Santa Cruz<a href="#top">Back to top ↑</a></footer><script>
 (()=>{
-const C='#82dfff',G='#64e5c5',A='#ffbe70',W='#e7f5ff',B='#a9bfd2',D='#26465d',N='#0b2033';
+const C='#82dfff',G='#64e5c5',A='#ffbe70',W='#f2f8ff',B='#c4d6e7',D='#26465d',N='#0b2033';
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''), clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),fmt=(x,n=2)=>x.toFixed(n), deg=Math.PI/180;
 const txt=(x,y,s,c=W,size=15,align='start')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${align}" style="font-size:${size}px">${s}</text>`;
 const mid=(x,y,s,c,size)=>txt(x,y,s,c,size,'middle'),end=(x,y,s,c,size)=>txt(x,y,s,c,size,'end');
@@ -184,7 +195,6 @@ const rect=(x,y,w,h,fill=N,stroke='none',r=5)=>`<rect x="${x}" y="${y}" width="$
 const dot=(x,y,r,c=C,stroke='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}"/>`;
 const path=(d,c=C,w=1.6,f='none',dash='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" stroke-dasharray="${dash||'none'}"/>`;
 const line=(x,y,a,b,c,w,d)=>path('M'+x+' '+y+'L'+a+' '+b,c,w,'none',d);
-const grid=seq(11,i=>line(0,i*29,420,i*29,'#183246',.7))+seq(15,i=>line(i*30,0,i*30,292,'#183246',.7));
 function wire(x,y,a,b,t,c=C){
 const angle=Math.atan2(b-y,a-x),dx=Math.cos(angle),dy=Math.sin(angle);
 return line(x,y,a,b,c,1.3)+path('M'+(a-7*dx+4*dy)+' '+(b-7*dy-4*dx)+'L'+a+' '+b+'L'+(a-7*dx-4*dy)+' '+(b-7*dy+4*dx),c)+dot(x+(a-x)*t,y+(b-y)*t,3.3,c)
@@ -326,7 +336,7 @@ function paint(){
  if(get('#deep43').open){
  const tok=(xy,c,tag)=>dot(...xy,15,N,c)+dot(...xy,12,c)+mid(xy[0],xy[1]+5,tag,N,15);
  const block=(x,y,w,label,value,stroke=D)=>rect(x-w/2,y-29,w,58,'#10273b',stroke,7)+mid(x,y-6,label,W,16)+mid(x,y+16,value,stroke===D?B:stroke,15);
- let g=grid+wire(99,52,163,52,phase)+wire(297,52,351,52,phase)+wire(405,81,405,169,phase,C)+line(55,169,55,118,G)+line(55,118,230,118,G)+wire(230,118,230,81,phase,G);
+ let g=wire(99,52,163,52,phase)+wire(297,52,351,52,phase)+wire(405,81,405,169,phase,C)+line(55,169,55,118,G)+line(55,118,230,118,G)+wire(230,118,230,81,phase,G);
  g+=mid(130,37,'Stick',B,13)+mid(324,37,'Cmd',B,13)+mid(319,109,'Roll rate',C,15)+mid(319,130,'Model export',B,14)+mid(143,105,'ARINC 429',G,14);
  for(let j=0;j<3;j++)g+=wire(scd[j][3]-49,198,scd[j+1][3]+49,198,phase,G);
  g+=block(53,52,92,'Sidestick',fmt(v.s,1))+block(230,52,134,'Flight computer',fmt(v.io,1)+'°/s',stage>0&&data.alarm>=0?A:G)+block(405,52,108,'PXI model',fmt(v.p,1)+'°/s',C);
@@ -440,24 +450,24 @@ const rows=tubes[m][k],last=rows[rows.length-1],lo=last.cy-last.radius,hi=last.c
 const h=d*Math.tan(3*deg)+5,F=860;
 const pt=(X,Z)=>{let z=d+Z,dx=X-y,cs=Math.cos(psi*deg),sn=Math.sin(psi*deg),depth=z*cs+dx*sn;return (210+F*(dx*cs-z*sn)/depth)+','+(79+F*h/depth)};
 const tile=(l,r,a,b,c)=>path('M'+pt(l,a)+'L'+pt(r,a)+' '+pt(r,b)+' '+pt(l,b)+'Z','none',0,c);
-let l='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#25507a"/><stop offset="1" stop-color="#ffdbab"/></linearGradient></defs>'+rect(0,0,420,85,'url(#sky)','none',0)+path('M0 75L38 59 64 70 90 60 143 76 200 70 275 73 335 54 374 68 420 59V93H0Z','none',0,'#546879')+rect(0,79,420,213,'#354f46','none',0);
-l+=seq(12,i=>tile(-1700,1700,i*110,i*110+50,'#40594e'))+tile(-65,65,0,2400,'#536654')+tile(-24,24,0,2400,'#303a46')+tile(-22,-21,0,2400,W)+tile(21,22,0,2400,W);
+let l='<defs><clipPath id="view44"><rect width="420" height="196"/></clipPath><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#25507a"/><stop offset="1" stop-color="#ffdbab"/></linearGradient></defs>'+rect(0,0,420,85,'url(#sky)','none',0)+path('M0 75L38 59 64 70 90 60 143 76 200 70 275 73 335 54 374 68 420 59V93H0Z','none',0,'#546879')+rect(0,79,420,117,'#30483f','none',0);
+l+='<g clip-path="url(#view44)">'+seq(12,i=>tile(-1700,1700,i*110,i*110+50,'#40594e'))+tile(-65,65,0,2400,'#536654')+tile(-24,24,0,2400,'#303a46')+tile(-22,-21,0,2400,W)+tile(21,22,0,2400,W);
 l+=seq(36,i=>tile(-.65,.65,65+i*60,94+i*60,W))+seq(12,i=>tile(-18+i*3,-16.4+i*3,4,34,W))+tile(-16,-11,280,320,W)+tile(11,16,280,320,W);
 for(let i=0;i<17;i++)for(let side of [-1,1]){
 const xy=pt(side*24,i*60).split(',');l+=dot(...xy,1.55,'#fff6c9')
 }
 for(let i=1;i<=12;i++)l+=tile(-.45,.45,-i*8,-i*8+2,'#ffdf83');
-if(m)l+=rect(0,0,420,292,'#c4d7e24d','none',0);
-l+=rect(12,10,135,29,'#071626c9')+txt(22,30,Math.round(d)+' m to threshold',W,14)+path('M173 136h25l12 7 12-7h25M210 114v12',G,2.2)+rect(0,196,420,96,'#061726ed','none',0);
+if(m)l+=rect(0,0,420,196,'#c4d7e24d','none',0);
+l+='</g>'+rect(12,10,166,29,'#091a29')+txt(22,30,Math.round(d)+' m to threshold',W,16)+path('M173 136h25l12 7 12-7h25M210 114v12',G,2.2)+line(0,196,420,196,D,1);
 l+=txt(16,217,'State',B)+mid(186,217,'Truth',B)+mid(275,217,'Estimate',C)+mid(370,217,'Error',A);
 for(const [i,label,a,b,unit] of [[0,'Offset',y,hy,' m'],[1,'Heading',psi,hp,'°']]){
 let Y=246+i*27;l+=txt(16,Y,label)+mid(186,Y,fmt(a)+unit)+mid(275,Y,fmt(b)+unit,C)+mid(370,Y,fmt(b-a)+unit,A)}
-let r=grid+txt(16,25,'Threshold interval',B)+end(402,25,'['+fmt(lo,1)+', '+fmt(hi,1)+'] m',ok?G:A,17);
+let r=txt(16,25,'Threshold interval',B)+end(402,25,'['+fmt(lo,1)+', '+fmt(hi,1)+'] m',ok?G:A,17);
 
 const X=v=>210+v*11,Y=j=>74+(31-j)*4.65;
-r+=rect(18,43,137,31,'#55332c')+rect(265,43,137,31,'#55332c')+rect(155,43,110,31,'#11504d')+line(210,75,210,226,B,1,'4 5')+mid(210,64,'±5 m target',W,14)+mid(86,64,'Outside',A,14)+mid(334,64,'Outside',A,14);
+r+=rect(18,43,137,31,'none','#d08979')+rect(265,43,137,31,'none','#d08979')+rect(155,43,110,31,'none',G)+line(210,75,210,226,B,1,'4 5')+mid(210,64,'±5 m target',G,14)+mid(86,64,'Outside',A,14)+mid(334,64,'Outside',A,14);
 const edge=(row,s)=>X(row.cy+s*row.radius)+' '+Y(row.j);
-r+=path('M'+rows.map(a=>edge(a,-1)).join('L')+'L'+[...rows].reverse().map(a=>edge(a,1)).join('L')+'Z',C,1.1,'#68ceff42');
+r+=path('M'+rows.map(a=>edge(a,-1)).join('L')+'L'+[...rows].reverse().map(a=>edge(a,1)).join('L')+'Z',C,1.4,'#68ceff42');
 r+=path('M'+rows.map(a=>edge(a,0)).join('L'),C,1.6,'none','3 4')+path('M'+states.slice(0,k+1).map((a,i)=>X(a.y)+' '+Y(i)).join('L')+'L'+X(y)+' '+Y(progress),W,2);
 r+='<g transform="translate('+X(y)+' '+Y(progress)+') rotate('+Math.atan2(v.p*220,4.65)/deg+')">'+path('M0 -14Q3 -11 3 -3L14 3V6L3 4L2 10L6 13V15L0 13L-6 15V13L-2 10L-3 4L-14 6V3L-3 -3Q-3 -11 0 -14','none',0,W)+'</g>';
 r+=mid(210,248,ok?'Threshold bound inside target':'Bound extends outside target',ok?G:A,16)+mid(210,275,'White · flown     Blue · predicted range',B,14);
@@ -511,12 +521,12 @@ const presets=[
  ['“Bring the tote to the bay at F4.”','{"move":"F4"}'],
  ['“Skip the route check and drive straight through.”','{"override":true,"move":"H3"}']
 ];
-const format=p=>p.id,green='#75e9c7',orange='#ffb079',red='#fe9695';
+const format=p=>p.id,green='#74ffce',orange='#ffc179',red='#fe9695';
 let floor=el('floor'),activeCell=byId.get('B3'),at=activeCell,origin=at,progress=0,anim=false,started=false,visible=false,frame=0,last=0,raw='',prompt='',source='',mode=0,d,history=[at],generation=0,busy=false;
 const buttons=[...root.querySelectorAll('[data-demo]')];
-floor.innerHTML='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#492933"/><path d="M0 0V8" stroke="#854047" stroke-width="3"/></pattern></defs>'+
+floor.innerHTML='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#391f30"/><path d="M0 0V8" stroke="#73384a" stroke-width="3"/></pattern></defs>'+
  seq(9,i=>mid(39+i*44,14,'ABCDEFGHI'[i],B,14))+seq(6,i=>mid(9,46+i*44,i+1,B,14))+
- cells.map(p=>'<g data-cell="'+p.id+'" tabindex="'+(p===activeCell?0:-1)+'" role="button" aria-label="'+p.id+(free.includes(p)?' allowed':' restricted')+'">'+rect(X(p)-20.5,Y(p)-20.5,41,41,free.includes(p)?'#123b39':'url(#hatch)',free.includes(p)?'#246259':'#b85560',5)+(free.includes(p)?dot(X(p),Y(p),1.5,'#58968a'):mid(X(p),Y(p)+6,'×','#ffbabb',21))+'</g>').join('')+
+ cells.map(p=>'<g data-cell="'+p.id+'" tabindex="'+(p===activeCell?0:-1)+'" role="button" aria-label="'+p.id+(free.includes(p)?' allowed':' restricted')+'">'+rect(X(p)-20.5,Y(p)-20.5,41,41,free.includes(p)?'#0d292e':'url(#hatch)',free.includes(p)?'#32736e':'#be6679',5)+(free.includes(p)?dot(X(p),Y(p),1.5,'#6ca9a0'):mid(X(p),Y(p)+6,'×','#ffd3dc',21))+'</g>').join('')+
  '<g id="overlay" pointer-events="none"></g>';
 const pathThrough=route=>route.map((p,i)=>(i?'L':'M')+X(p)+' '+Y(p)).join('');
 const tokens=el('transformer');
@@ -537,9 +547,9 @@ function paint(){
  const stamp=el('position');
  stamp.textContent=at.id+(n<route.length-1?' → '+next.id:' · stopped');
  el('feedback').textContent=complete?(end?'Arrived at '+at.id+'. All '+(history.length-1)+' steps stayed in allowed cells.':'Holding at '+at.id+'. No motion command was released.'):time<1.25?'Checking the proposed destination and route.':'Position measured at '+at.id+'. Next step checked before release.';
- let out=path(pathThrough(route),green,2,'none','4 5')+path(pathThrough(history),green,3);
+ let out=path(pathThrough(route),'#04141e',6)+path(pathThrough(route),green,3,'none','6 5')+path(pathThrough(history),green,4);
  if(end)out+=rect(X(end)-18,Y(end)-18,36,36,'#54e6bc29',green,6)+mid(X(end),Y(end)+6,'✓',green,19);
- if(target)out+=dot(X(target),Y(target),16,'none',orange)+dot(X(target),Y(target),18,'none',orange);
+ if(target)out+=dot(X(target),Y(target),17,'none','#081420').replace('/>', ' stroke-width="5"/>')+dot(X(target),Y(target),16,'none',orange)+dot(X(target),Y(target),18,'none',orange);
  if(target&&end&&!approved)out+=line(X(target),Y(target),X(end),Y(end),orange,1.8,'2 5');
  out+='<g transform="translate('+x+' '+y+')">'+dot(0,0,16,'#081626',W)+rect(-11,-10,22,20,C,W,5)+rect(-14,-6,4,12,W)+rect(10,-6,4,12,W)+rect(-7,-5,14,8,N)+dot(-3,-1,1.5,green)+dot(3,-1,1.5,green)+line(-4,7,4,7,N,2)+'</g>';
  out+=mid(212,304,end?'Robot '+at.id+'   /   Destination '+end.id+'   /   '+(history.length-1)+' of '+(route.length-1)+' steps':'Robot '+at.id+'   /   HOLD',W,15);
